@@ -1,0 +1,406 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <base href="/" />
+    <title>Nutre Mente & Cuerpo | Psicología y Nutrición en Puebla</title>
+    <meta name="description" content="Psicología y nutrición en Puebla, en una sola pantalla: conoce al equipo, las sedes y agenda por WhatsApp." />
+    <!-- Ejemplo en revisión: que Google no lo indexe hasta aprobarlo -->
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#052a5c" />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,400..700&family=Quicksand:wght@500;700&family=Instrument+Serif:ital@1&display=swap" />
+    <style>
+      :root {
+        --forest: #08418b; --forest-deep: #052a5c; --ink: #0e1e3a; --muted: #4f5d75;
+        --psi: #b8326c; --psi-l: #ffcadf; --nutri: #17794f; --nutri-l: #bdf0d2;
+        --display: "Bricolage Grotesque", system-ui, sans-serif; --text: "Atkinson Hyperlegible", system-ui, sans-serif;
+        --ez: cubic-bezier(.22, 1, .36, 1); --sheet: cubic-bezier(.32, .72, 0, 1);
+      }
+      * { box-sizing: border-box; margin: 0; }
+      html, body { height: 100%; }
+      body { font-family: var(--text); color: white; background: var(--forest-deep); -webkit-font-smoothing: antialiased; }
+      a { color: inherit; text-decoration: none; }
+      button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+      :focus-visible { outline: 2px solid var(--psi-l); outline-offset: 3px; }
+      .serif { font-family: "Instrument Serif", Georgia, serif; font-style: italic; font-weight: 400; letter-spacing: -.01em; }
+
+      /* ---------- Escenario: una sola pantalla ---------- */
+      .stage { position: relative; display: grid; grid-template-columns: 44% 1fr; height: 100svh; min-height: 620px; overflow: hidden; }
+
+      /* Panel izquierdo */
+      .side { position: relative; z-index: 2; display: flex; flex-direction: column; padding: 34px 4.2vw 0; overflow: hidden; isolation: isolate;
+        background: linear-gradient(160deg, #0a4ea3 0%, var(--forest) 45%, var(--forest-deep) 100%); }
+      .side::before { content: ""; position: absolute; inset: -30%; z-index: -1; opacity: .5; filter: blur(70px);
+        background: conic-gradient(from 0deg at 40% 60%, transparent, color-mix(in srgb, var(--psi-l) 55%, transparent) 70deg, transparent 150deg, color-mix(in srgb, var(--nutri-l) 50%, transparent) 230deg, transparent 310deg);
+        animation: aurora 60s linear infinite; }
+      @keyframes aurora { to { transform: rotate(360deg); } }
+      .side::after { content: ""; position: absolute; inset: 0; z-index: -1; opacity: .12; mix-blend-mode: overlay; pointer-events: none;
+        background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"); }
+
+      .brand { display: flex; align-items: center; gap: 12px; width: fit-content; }
+      .brand svg { width: 22px; height: 24px; fill: white; align-self: flex-start; margin-right: -6px; }
+      .brand span { display: grid; line-height: 1; font-family: "Quicksand", var(--display); font-weight: 700; }
+      .brand strong { font-size: 24px; letter-spacing: -.02em; }
+      .brand small { margin-top: 4px; font-size: 12px; opacity: .7; }
+
+      .pitch { margin: auto 0; padding: 30px 0; }
+      .kicker { display: inline-flex; align-items: center; gap: 10px; padding: 7px 13px; border-radius: 999px; background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.2); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; }
+      .kicker i { width: 7px; height: 7px; border-radius: 50%; background: var(--nutri-l); }
+      h1 { margin-top: 22px; font: 600 clamp(38px, 4.6vw, 84px)/1.02 var(--display); letter-spacing: -.045em; text-transform: uppercase; }
+      h1 .row { display: block; }
+      .pill { display: inline-block; padding: .02em .32em .06em; border-radius: 999px; font-family: "Instrument Serif", Georgia, serif; font-style: italic; font-weight: 400; text-transform: none; letter-spacing: -.01em; font-size: 1.08em; line-height: 1; vertical-align: .02em; }
+      .pill.p { background: var(--psi-l); color: var(--psi); }
+      .pill.n { background: var(--nutri-l); color: var(--nutri); }
+      .lead { max-width: 40ch; margin-top: 24px; font-size: clamp(16px, 1.15vw, 19px); line-height: 1.6; opacity: .88; }
+      .quick { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
+      .quick button { display: inline-flex; align-items: center; gap: 10px; padding: 11px 16px 11px 12px; border-radius: 999px; background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.22); font-size: 14px; font-weight: 700; transition: background .3s var(--ez), scale .12s ease-out; }
+      .quick button:hover { background: rgba(255,255,255,.18); }
+      .quick button:active { scale: .96; }
+      .quick b { width: 22px; height: 22px; border-radius: 50%; }
+      .quick .q-n b { background: radial-gradient(circle at 35% 30%, #fff, var(--nutri-l) 45%, #5fcf94); }
+      .quick .q-p b { background: radial-gradient(circle at 35% 30%, #fff, var(--psi-l) 45%, #f08bb4); }
+
+      .cta { display: flex; align-items: center; justify-content: space-between; gap: 20px; margin: 0 -4.2vw; padding: 26px 4.2vw 30px; border-top: 1px solid rgba(255,255,255,.18); transition: background .4s var(--ez); }
+      .cta:hover { background: rgba(255,255,255,.06); }
+      .cta strong { font: 600 clamp(22px, 2vw, 32px)/1.1 var(--display); letter-spacing: -.035em; }
+      .cta small { display: block; margin-top: 6px; font-size: 14px; opacity: .7; }
+      .cta-go { flex: none; width: 58px; height: 58px; border-radius: 50%; display: grid; place-items: center; background: white; color: var(--forest); transition: rotate .5s var(--ez), scale .12s ease-out; }
+      .cta:hover .cta-go { rotate: 45deg; }
+      .cta:active .cta-go { scale: .94; }
+      .cta-go svg { width: 22px; stroke: currentColor; stroke-width: 1.8; }
+
+      /* Lado derecho: foto del equipo */
+      .visual { position: relative; overflow: hidden; }
+      .visual img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; transform: scale(1.06); animation: settle 1.8s var(--ez) .1s forwards; }
+      @keyframes settle { to { transform: scale(1); } }
+      .visual::after { content: ""; position: absolute; inset: 0; pointer-events: none;
+        background: linear-gradient(180deg, rgba(5,42,92,.55) 0%, rgba(5,42,92,0) 26%, rgba(5,42,92,0) 52%, rgba(5,42,92,.78) 100%), linear-gradient(90deg, rgba(5,42,92,.35), transparent 30%); }
+      .claim { position: absolute; z-index: 2; left: 6%; right: 6%; bottom: 9%; text-align: center; font: 600 clamp(34px, 4vw, 72px)/1 var(--display); letter-spacing: -.045em; text-shadow: 0 6px 30px rgba(0,0,0,.35); }
+      .claim .word { position: relative; display: block; height: 1.15em; margin-top: .08em; overflow: hidden; }
+      .claim .word span { position: absolute; inset: 0; font-family: "Instrument Serif", Georgia, serif; font-style: italic; font-weight: 400; font-size: 1.12em; letter-spacing: -.01em; opacity: 0; translate: 0 100%; transition: opacity .6s var(--ez), translate .8s var(--sheet); }
+      .claim .word span.on { opacity: 1; translate: 0 0; }
+      .claim .word span.off { opacity: 0; translate: 0 -100%; }
+      .claim .c-p { color: var(--psi-l); } .claim .c-n { color: var(--nutri-l); } .claim .c-w { color: white; }
+
+      /* ---------- Barra de apartados ---------- */
+      .nav { position: absolute; z-index: 20; top: 22px; right: 2.6vw; left: calc(44% + 2vw); display: flex; align-items: center; justify-content: flex-end; gap: 4px; }
+      .nav-links { display: flex; align-items: center; gap: 2px; padding: 5px; border-radius: 999px; background: rgba(5,42,92,.35); border: 1px solid rgba(255,255,255,.22); backdrop-filter: blur(16px) saturate(160%); -webkit-backdrop-filter: blur(16px) saturate(160%); }
+      .nav-links button, .nav-links a { padding: 9px 14px; border-radius: 999px; font-size: 14px; font-weight: 700; white-space: nowrap; transition: background .3s var(--ez), color .3s var(--ez), scale .12s ease-out; }
+      .nav-links button:hover, .nav-links a:hover { background: rgba(255,255,255,.14); }
+      .nav-links button:active { scale: .95; }
+      .nav-links button[aria-expanded="true"] { background: white; color: var(--forest); }
+      .nav-cta { margin-left: 8px; padding: 12px 18px; border-radius: 999px; background: white; color: var(--forest); font-size: 14px; font-weight: 700; white-space: nowrap; transition: scale .12s ease-out, box-shadow .3s; box-shadow: 0 10px 24px -12px rgba(0,0,0,.5); }
+      .nav-cta:active { scale: .95; }
+
+      /* ---------- Hojas de cada apartado (sin salir de la pantalla) ---------- */
+      .sheet { position: absolute; z-index: 10; top: 0; bottom: 0; right: 0; width: 56%; display: flex; flex-direction: column; padding: 96px 3.4vw 30px; overflow-y: auto;
+        background: rgba(5, 32, 72, .62); border-left: 1px solid rgba(255,255,255,.16); backdrop-filter: blur(26px) saturate(170%); -webkit-backdrop-filter: blur(26px) saturate(170%);
+        translate: 100% 0; visibility: hidden; transition: translate .6s var(--sheet), visibility 0s linear .6s; }
+      .sheet.open { translate: 0 0; visibility: visible; transition: translate .6s var(--sheet), visibility 0s; }
+      .sheet-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 20px; }
+      .sheet-eyebrow { font-size: 12px; letter-spacing: .16em; text-transform: uppercase; opacity: .7; }
+      .sheet h2 { margin-top: 10px; font: 600 clamp(34px, 3.4vw, 60px)/1 var(--display); letter-spacing: -.05em; }
+      .sheet h2 .serif { font-size: 1.08em; }
+      .t-n h2 .serif, .t-n .sheet-eyebrow { color: var(--nutri-l); }
+      .t-p h2 .serif, .t-p .sheet-eyebrow { color: var(--psi-l); }
+      .close { flex: none; width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.22); transition: background .3s, rotate .5s var(--ez); }
+      .close:hover { background: rgba(255,255,255,.22); rotate: 90deg; }
+      .close svg { width: 16px; stroke: currentColor; stroke-width: 2; }
+      .sheet p.intro { max-width: 52ch; margin-top: 16px; font-size: 17px; line-height: 1.6; opacity: .85; }
+      .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin-top: 26px; }
+      .tile { padding: 18px; border-radius: 20px; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.16); transition: background .3s var(--ez), translate .4s var(--ez); }
+      a.tile:hover { background: rgba(255,255,255,.14); translate: 0 -3px; }
+      .tile strong { display: block; font: 500 19px/1.2 var(--display); letter-spacing: -.02em; }
+      .tile span { display: block; margin-top: 6px; font-size: 14px; line-height: 1.5; opacity: .75; }
+      .tile .go { display: inline-block; margin-top: 12px; font-size: 13px; font-weight: 700; }
+      .people { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-top: 26px; }
+      .person { display: flex; align-items: center; gap: 14px; padding: 12px; border-radius: 20px; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.16); }
+      .person img { width: 64px; height: 64px; border-radius: 50%; object-fit: cover; border: 2px solid rgba(255,255,255,.85); }
+      .person strong { display: block; font: 500 17px/1.2 var(--display); }
+      .person span { display: block; margin-top: 3px; font-size: 13px; opacity: .75; }
+      .sheet-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: auto; padding-top: 28px; }
+      .btn { display: inline-flex; align-items: center; gap: 10px; min-height: 52px; padding: 0 22px; border-radius: 999px; background: white; color: var(--forest); font-size: 15px; font-weight: 700; transition: scale .12s ease-out, translate .4s var(--ez); }
+      .btn:hover { translate: 0 -2px; }
+      .btn:active { scale: .96; }
+      .btn svg { width: 16px; stroke: currentColor; stroke-width: 2; }
+      .btn.ghost { background: transparent; color: white; border: 1px solid rgba(255,255,255,.45); }
+      .t-n .btn:not(.ghost) { color: var(--nutri); }
+      .t-p .btn:not(.ghost) { color: var(--psi); }
+      .sheet-note { margin-top: 18px; font-size: 13px; line-height: 1.5; opacity: .65; }
+      .sheet > * { opacity: 0; translate: 0 14px; transition: opacity .5s var(--ez), translate .6s var(--ez); }
+      .sheet.open > * { opacity: 1; translate: 0 0; }
+      .sheet.open > :nth-child(2) { transition-delay: .08s; }
+      .sheet.open > :nth-child(3) { transition-delay: .14s; }
+      .sheet.open > :nth-child(4) { transition-delay: .2s; }
+      .sheet.open > :nth-child(5) { transition-delay: .26s; }
+
+      .scrim { display: none; }
+      /* Entrada */
+      .side .pitch > *, .cta { opacity: 0; translate: 0 22px; animation: up .9s var(--ez) forwards; }
+      .pitch > :nth-child(2) { animation-delay: .08s; } .pitch > :nth-child(3) { animation-delay: .16s; } .pitch > :nth-child(4) { animation-delay: .24s; } .cta { animation-delay: .34s; }
+      @keyframes up { to { opacity: 1; translate: 0 0; } }
+
+      /* ---------- Pantallas medianas y celular ---------- */
+      @media (max-width: 1180px) {
+        .nav { left: auto; right: 2vw; }
+        .nav-links button, .nav-links a { padding: 8px 11px; font-size: 13px; }
+      }
+      @media (max-width: 900px) {
+        body { overflow: auto; }
+        .stage { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 46svh auto; height: auto; min-height: 100svh; overflow: visible; }
+        .side { display: contents; }
+        .side::before, .side::after { display: none; }
+        .brand { position: absolute; z-index: 21; top: 18px; left: 5vw; }
+        .visual { grid-row: 2; }
+        .pitch, .cta { position: relative; background: linear-gradient(170deg, var(--forest), var(--forest-deep)); }
+        .pitch { grid-row: 3; margin: 0; padding: 28px 6vw 10px; }
+        .cta { grid-row: 4; margin: 0; padding: 22px 6vw 34px; }
+        .nav { grid-row: 1; position: sticky; top: 0; left: 0; right: 0; padding: 70px 0 12px; justify-content: flex-start; background: var(--forest-deep); }
+        .nav-links { overflow-x: auto; scrollbar-width: none; margin: 0 4vw; border-radius: 999px; flex: 1; min-width: 0; }
+        .stage, .visual { max-width: 100vw; }
+        .claim { overflow: hidden; }
+        .nav-links::-webkit-scrollbar { display: none; }
+        .nav-cta { display: none; }
+        .claim { bottom: 7%; font-size: clamp(30px, 8.5vw, 44px); }
+        .sheet { position: fixed; top: auto; left: 0; width: 100%; height: 84svh; padding: 26px 6vw calc(26px + env(safe-area-inset-bottom)); border-left: 0; border-top: 1px solid rgba(255,255,255,.2); border-radius: 28px 28px 0 0; translate: 0 100%; background: rgba(5, 32, 72, .9); }
+        .sheet::before { content: ""; position: absolute; top: 10px; left: 50%; width: 44px; height: 5px; margin-left: -22px; border-radius: 99px; background: rgba(255,255,255,.35); opacity: 1 !important; }
+        .scrim { display: block; position: fixed; inset: 0; z-index: 9; background: rgba(2, 12, 30, .5); opacity: 0; pointer-events: none; transition: opacity .4s var(--ez); }
+        .scrim.on { opacity: 1; pointer-events: auto; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; }
+        .side .pitch > *, .cta { opacity: 1; translate: none; }
+        .visual img { transform: none; }
+      }
+      @media (prefers-reduced-transparency: reduce) {
+        .sheet { background: #062a5a; backdrop-filter: none; -webkit-backdrop-filter: none; }
+        .nav-links { background: var(--forest-deep); backdrop-filter: none; -webkit-backdrop-filter: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="stage">
+      <!-- Panel izquierdo -->
+      <section class="side" aria-label="Presentación">
+        <a class="brand" href="panel/" aria-label="Nutre Mente & Cuerpo">
+          <svg aria-hidden="true" viewBox="-0.5 0 265.9 295.4"><path d="M265.4,250.5c-9.2,10.7-21.2,15.6-34.9,18.4c-32.8,6.8-65.4,14.8-98.2,21.7c-10.9,2.2-21.9,3.6-32.9,4.2c-10.1,0.6-17-4.6-18.6-12.2c-1.6-7.9,3-16.1,13.2-18.7c16.8-4.3,34-7,51-10.6c25.8-5.4,51.4-11.5,77.2-16.2c15-2.8,29.9-0.7,43.1,8L265.4,250.5z M56.4,0c-11.1,6.7-20,15.6-24.1,27.9c-10.6,31.8-20.7,63.8-30.4,96c-1.9,6.3-2.4,13-1.5,19.5c0.6,4.3,4.3,10.3,7.8,11.3c4.1,1.1,9.9-1.8,14.2-4.2c2.5-1.4,4.1-5.1,5.4-8.1c14.8-35.8,29.3-71.7,35.6-110.1C65.1,22,61.3,10.8,60,0H56.4z M175.2,87.6c-28.9,18.3-58.2,35.8-81.7,61.4c-5.6,6.1-12.9,10.7-19,16.4c-5.4,5.1-11,10.2-15.2,16.3c-3.8,5.4-4,12.1,1.4,17.3c5.1,4.9,11.3,4.4,16.7,1.1c11.5-7,23.4-13.7,33.7-22.2c20.5-17.1,40.1-35.2,59.9-53c7.8-7,15.6-14.1,23.1-21.4c5.8-5.7,10.5-12.2,9.6-21.6C193,79.2,183.7,82.2,175.2,87.6z" /></svg>
+          <span translate="no"><strong>Nutre</strong><small>Mente &amp; Cuerpo</small></span>
+        </a>
+        <div class="pitch">
+          <div class="kicker"><i></i>Psicología y nutrición en Puebla</div>
+          <h1>
+            <span class="row">Cuidamos tu</span>
+            <span class="row"><span class="pill p">mente</span> y tu</span>
+            <span class="row"><span class="pill n">cuerpo</span></span>
+          </h1>
+          <p class="lead">Un solo consultorio, dos especialidades que trabajan juntas para que te sientas mejor por dentro y por fuera.</p>
+          <div class="quick">
+            <button class="q-n" type="button" data-open="nutricion"><b aria-hidden="true"></b>Quiero nutrición</button>
+            <button class="q-p" type="button" data-open="psicologia"><b aria-hidden="true"></b>Quiero psicología</button>
+          </div>
+        </div>
+        <a class="cta" href="https://wa.me/5212215755446?text=Hola%2C%20quiero%20agendar%20mi%20primera%20consulta" target="_blank" rel="noreferrer">
+          <span><strong>Mi proceso empieza hoy</strong><small>Agenda por WhatsApp · 221 575 5446</small></span>
+          <span class="cta-go" aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none"><path d="M6 18 18 6M9 6h9v9" /></svg></span>
+        </a>
+      </section>
+
+      <!-- Foto del equipo -->
+      <section class="visual" aria-label="El equipo">
+        <img src="img/equipo.jpg" alt="El equipo de Nutre Mente &amp; Cuerpo en el consultorio" width="1160" height="900" fetchpriority="high" />
+        <p class="claim" aria-live="off">Nutre es
+          <span class="word" aria-hidden="true">
+            <span class="c-n on">equilibrio</span>
+            <span class="c-p">escucha</span>
+            <span class="c-w">acompañamiento</span>
+            <span class="c-n">hábitos reales</span>
+            <span class="c-p">bienestar</span>
+          </span>
+        </p>
+      </section>
+
+      <!-- Apartados -->
+      <nav class="nav" aria-label="Apartados del consultorio">
+        <div class="nav-links">
+          <button type="button" data-open="nutricion" aria-controls="s-nutricion" aria-expanded="false">Nutrición</button>
+          <button type="button" data-open="psicologia" aria-controls="s-psicologia" aria-expanded="false">Psicología</button>
+          <button type="button" data-open="equipo" aria-controls="s-equipo" aria-expanded="false">Equipo</button>
+          <button type="button" data-open="sedes" aria-controls="s-sedes" aria-expanded="false">Sedes</button>
+          <button type="button" data-open="app" aria-controls="s-app" aria-expanded="false">App</button>
+          <button type="button" data-open="preguntas" aria-controls="s-preguntas" aria-expanded="false">Preguntas</button>
+        </div>
+        <a class="nav-cta" href="https://wa.me/5212215755446?text=Hola%2C%20quiero%20agendar%20una%20consulta" target="_blank" rel="noreferrer">Agendar</a>
+      </nav>
+
+      <div class="scrim" aria-hidden="true"></div>
+
+      <!-- Nutrición -->
+      <section class="sheet t-n" id="s-nutricion" role="dialog" aria-modal="false" aria-labelledby="h-nutricion">
+        <div class="sheet-head">
+          <div><div class="sheet-eyebrow">Para tu cuerpo</div><h2 id="h-nutricion">Nutrición <span class="serif">sin culpas</span></h2></div>
+          <button class="close" type="button" data-close aria-label="Cerrar"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6 6 18" /></svg></button>
+        </div>
+        <p class="intro">Con el L.N. Alejandro Morales y su equipo: planes realistas y basados en evidencia, pensados para tu historia, tus gustos y tu ritmo.</p>
+        <div class="tiles">
+          <a class="tile" href="https://wa.me/5212215755446?text=Hola%2C%20quiero%20agendar%20una%20consulta%20de%20nutrici%C3%B3n%20cl%C3%ADnica" target="_blank" rel="noreferrer"><strong>Nutrición clínica</strong><span>Tu alimentación según tu salud y tus estudios.</span><b class="go">Agendar →</b></a>
+          <a class="tile" href="https://wa.me/5212215755446?text=Hola%2C%20me%20interesa%20el%20programa%20de%20control%20de%20peso" target="_blank" rel="noreferrer"><strong>Control de peso</strong><span>Sin extremos, con resultados que se sostienen.</span><b class="go">Agendar →</b></a>
+          <a class="tile" href="https://wa.me/5212215755446?text=Hola%2C%20me%20interesa%20nutrici%C3%B3n%20deportiva" target="_blank" rel="noreferrer"><strong>Nutrición deportiva</strong><span>Para rendir, recuperarte y avanzar.</span><b class="go">Agendar →</b></a>
+        </div>
+        <div class="people">
+          <div class="person"><img src="img/avatar-alejandro.webp?v=2" alt="" width="64" height="64" /><div><strong>L.N. Alejandro Morales</strong><span>Nutriólogo · Responsable del área</span></div></div>
+          <div class="person"><img src="img/avatar-katya.webp?v=2" alt="" width="64" height="64" /><div><strong>L.N. Katya Marín</strong><span>Nutrióloga</span></div></div>
+        </div>
+        <div class="sheet-actions">
+          <a class="btn" href="https://wa.me/5212215755446?text=Hola%2C%20quiero%20agendar%20una%20consulta%20de%20nutrici%C3%B3n" target="_blank" rel="noreferrer">Agendar nutrición <svg aria-hidden="true" viewBox="0 0 24 24" fill="none"><path d="M6 18 18 6M9 6h9v9" /></svg></a>
+          <a class="btn ghost" href="nutricion/">Ver todo sobre nutrición</a>
+        </div>
+      </section>
+
+      <!-- Psicología -->
+      <section class="sheet t-p" id="s-psicologia" role="dialog" aria-modal="false" aria-labelledby="h-psicologia">
+        <div class="sheet-head">
+          <div><div class="sheet-eyebrow">Para tu mente</div><h2 id="h-psicologia">Un espacio <span class="serif">seguro</span></h2></div>
+          <button class="close" type="button" data-close aria-label="Cerrar"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6 6 18" /></svg></button>
+        </div>
+        <p class="intro">Con la Mtra. Rosario Hernández, maestra en terapia cognitivo conductual: comprende lo que sientes y avanza con claridad, sin juicios.</p>
+        <div class="tiles">
+          <a class="tile" href="https://wa.me/5212215755446?text=Hola%2C%20me%20gustar%C3%ADa%20trabajar%20la%20ansiedad%20o%20el%20estr%C3%A9s" target="_blank" rel="noreferrer"><strong>Ansiedad y estrés</strong><span>Herramientas para recuperar la calma.</span><b class="go">Quiero trabajarlo →</b></a>
+          <a class="tile" href="https://wa.me/5212215755446?text=Hola%2C%20me%20gustar%C3%ADa%20trabajar%20mi%20%C3%A1nimo" target="_blank" rel="noreferrer"><strong>Depresión y ánimo</strong><span>Volver a conectar con lo que te importa.</span><b class="go">Quiero trabajarlo →</b></a>
+          <a class="tile" href="https://wa.me/5212215755446?text=Hola%2C%20me%20gustar%C3%ADa%20trabajar%20mi%20autoestima" target="_blank" rel="noreferrer"><strong>Autoestima</strong><span>Una relación más amable contigo.</span><b class="go">Quiero trabajarlo →</b></a>
+        </div>
+        <div class="people">
+          <div class="person"><img src="img/avatar-rosario.webp?v=2" alt="" width="64" height="64" /><div><strong>Mtra. Rosario Hernández</strong><span>Psicóloga · Terapia cognitivo conductual</span></div></div>
+        </div>
+        <div class="sheet-actions">
+          <a class="btn" href="https://wa.me/5212215755446?text=Hola%2C%20quiero%20agendar%20una%20consulta%20de%20psicolog%C3%ADa" target="_blank" rel="noreferrer">Agendar psicología <svg aria-hidden="true" viewBox="0 0 24 24" fill="none"><path d="M6 18 18 6M9 6h9v9" /></svg></a>
+          <a class="btn ghost" href="psicologia/">Ver todo sobre psicología</a>
+        </div>
+        <p class="sheet-note">¿Estás en crisis? Este sitio y nuestro WhatsApp no son un servicio de emergencias. Llama gratis a la Línea de la Vida <a href="tel:8009112000"><u>800 911 2000</u></a> (24 horas) o al <a href="tel:911"><u>911</u></a>.</p>
+      </section>
+
+      <!-- Equipo -->
+      <section class="sheet" id="s-equipo" role="dialog" aria-modal="false" aria-labelledby="h-equipo">
+        <div class="sheet-head">
+          <div><div class="sheet-eyebrow">Quiénes te atienden</div><h2 id="h-equipo">Personas que <span class="serif">cuidan</span></h2></div>
+          <button class="close" type="button" data-close aria-label="Cerrar"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6 6 18" /></svg></button>
+        </div>
+        <p class="intro">Psicología y nutrición coordinadas: cuando lo necesitas, el equipo trabaja junto para que tu proceso sea integral.</p>
+        <div class="people">
+          <a class="person" href="psicologia/"><img src="img/avatar-rosario.webp?v=2" alt="" width="64" height="64" /><div><strong>Mtra. Rosario Hernández</strong><span>Psicóloga</span></div></a>
+          <a class="person" href="nutricion/"><img src="img/avatar-alejandro.webp?v=2" alt="" width="64" height="64" /><div><strong>L.N. Alejandro Morales</strong><span>Nutriólogo</span></div></a>
+          <a class="person" href="nutricion/"><img src="img/avatar-katya.webp?v=2" alt="" width="64" height="64" /><div><strong>L.N. Katya Marín</strong><span>Nutrióloga</span></div></a>
+        </div>
+        <div class="sheet-actions">
+          <a class="btn" href="https://wa.me/5212215755446?text=Hola%2C%20quiero%20agendar%20una%20consulta" target="_blank" rel="noreferrer">Agendar <svg aria-hidden="true" viewBox="0 0 24 24" fill="none"><path d="M6 18 18 6M9 6h9v9" /></svg></a>
+        </div>
+      </section>
+
+      <!-- Sedes -->
+      <section class="sheet" id="s-sedes" role="dialog" aria-modal="false" aria-labelledby="h-sedes">
+        <div class="sheet-head">
+          <div><div class="sheet-eyebrow">Tres sedes en Puebla</div><h2 id="h-sedes">Elige la más <span class="serif">cercana</span></h2></div>
+          <button class="close" type="button" data-close aria-label="Cerrar"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6 6 18" /></svg></button>
+        </div>
+        <div class="tiles">
+          <a class="tile" href="https://www.google.com/maps/search/?api=1&amp;query=C.+6+B+Sur+2902%2C+Ladrillera+de+Ben%C3%ADtez%2C+72530+Puebla%2C+Pue." target="_blank" rel="noreferrer"><strong>Consultorio principal</strong><span>C. 6 B Sur 2902, Ladrillera de Benítez, 72530</span><b class="go">Cómo llegar →</b></a>
+          <a class="tile" href="https://maps.app.goo.gl/hZ3XQi5hSb3tW3eY7" target="_blank" rel="noreferrer"><strong>Plaza Dorada</strong><span>Costa Rica 46, Geovillas del Sur</span><b class="go">Cómo llegar →</b></a>
+          <a class="tile" href="https://www.google.com/maps/search/?api=1&amp;query=Av.+Cholula+9%2C+Sanctorum%2C+72730+Puebla%2C+Pue." target="_blank" rel="noreferrer"><strong>Sanctorum</strong><span>Av. Cholula 9, 72730</span><b class="go">Cómo llegar →</b></a>
+        </div>
+        <div class="sheet-actions">
+          <a class="btn" href="https://wa.me/5212215755446?text=Hola%2C%20quiero%20agendar%20una%20consulta%2C%20%C2%BFen%20qu%C3%A9%20sede%20hay%20horario%3F" target="_blank" rel="noreferrer">Preguntar horarios <svg aria-hidden="true" viewBox="0 0 24 24" fill="none"><path d="M6 18 18 6M9 6h9v9" /></svg></a>
+          <a class="btn ghost" href="tel:+522215755446">Llamar · 221 575 5446</a>
+        </div>
+        <p class="sheet-note">Atención con cita previa.</p>
+      </section>
+
+      <!-- App -->
+      <section class="sheet" id="s-app" role="dialog" aria-modal="false" aria-labelledby="h-app">
+        <div class="sheet-head">
+          <div><div class="sheet-eyebrow">Tu plan en el bolsillo</div><h2 id="h-app">La app de <span class="serif">Nutre</span></h2></div>
+          <button class="close" type="button" data-close aria-label="Cerrar"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6 6 18" /></svg></button>
+        </div>
+        <p class="intro">Tu plan de alimentación y tu rutina de entrenamiento siempre a la mano, con seguimiento entre consulta y consulta.</p>
+        <div class="tiles">
+          <a class="tile" href="https://apps.apple.com/mx/app/nutre-mente-cuerpo/id6823785400" target="_blank" rel="noreferrer"><strong>iPhone</strong><span>Descárgala en la App Store.</span><b class="go">Ir a la App Store →</b></a>
+          <a class="tile" href="app/"><strong>Android</strong><span>Descarga directa desde nuestra página.</span><b class="go">Descargar →</b></a>
+          <a class="tile" href="https://nutri-consultorio.expo.app" target="_blank" rel="noreferrer"><strong>En el navegador</strong><span>Entra con tu cuenta, sin instalar nada.</span><b class="go">Entrar →</b></a>
+        </div>
+      </section>
+
+      <!-- Preguntas -->
+      <section class="sheet" id="s-preguntas" role="dialog" aria-modal="false" aria-labelledby="h-preguntas">
+        <div class="sheet-head">
+          <div><div class="sheet-eyebrow">Antes de tu cita</div><h2 id="h-preguntas">Lo que más nos <span class="serif">preguntan</span></h2></div>
+          <button class="close" type="button" data-close aria-label="Cerrar"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6 6 18" /></svg></button>
+        </div>
+        <div class="tiles">
+          <div class="tile"><strong>¿Cómo agendo?</strong><span>Por WhatsApp o al 221 575 5446. Te ayudamos a elegir servicio, sede y horario.</span></div>
+          <div class="tile"><strong>¿Cuánto cuesta?</strong><span>Depende del servicio. Escríbenos y te compartimos precios y paquetes vigentes.</span></div>
+          <div class="tile"><strong>¿Psicología y nutrición juntas?</strong><span>Sí, y es lo que nos distingue: el equipo trabaja coordinado.</span></div>
+          <div class="tile"><strong>¿Qué llevo?</strong><span>Para nutrición, tus estudios recientes si los tienes. Para psicología, solo ganas de empezar.</span></div>
+        </div>
+        <div class="sheet-actions">
+          <a class="btn" href="https://wa.me/5212215755446?text=Hola%2C%20tengo%20una%20pregunta" target="_blank" rel="noreferrer">Preguntar por WhatsApp <svg aria-hidden="true" viewBox="0 0 24 24" fill="none"><path d="M6 18 18 6M9 6h9v9" /></svg></a>
+          <a class="btn ghost" href="./">Ver el sitio completo</a>
+        </div>
+      </section>
+    </div>
+
+    <script>
+      (function () {
+        var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+        var sheets = document.querySelectorAll(".sheet");
+        var navBtns = document.querySelectorAll(".nav-links [data-open]");
+        var scrim = document.querySelector(".scrim");
+        var current = null, lastTrigger = null;
+
+        function open(name, trigger) {
+          var s = document.getElementById("s-" + name);
+          if (!s) return;
+          if (current === s) { close(); return; }
+          sheets.forEach(function (x) { x.classList.toggle("open", x === s); });
+          navBtns.forEach(function (b) { b.setAttribute("aria-expanded", String(b.dataset.open === name)); });
+          scrim.classList.add("on");
+          current = s; lastTrigger = trigger || null;
+          history.replaceState(null, "", location.pathname + location.search + "#" + name); // ruta completa: la página usa <base href="/">
+          setTimeout(function () { var c = s.querySelector(".close"); if (c) c.focus({ preventScroll: true }); }, 50);
+        }
+        function close() {
+          if (!current) return;
+          current.classList.remove("open");
+          navBtns.forEach(function (b) { b.setAttribute("aria-expanded", "false"); });
+          scrim.classList.remove("on");
+          current = null;
+          history.replaceState(null, "", location.pathname + location.search);
+          if (lastTrigger) lastTrigger.focus({ preventScroll: true });
+        }
+        document.querySelectorAll("[data-open]").forEach(function (b) {
+          b.addEventListener("click", function () { open(b.dataset.open, b); });
+        });
+        document.querySelectorAll("[data-close]").forEach(function (b) { b.addEventListener("click", close); });
+        scrim.addEventListener("click", close);
+        addEventListener("keydown", function (e) { if (e.key === "Escape") close(); });
+        // Enlaces directos a un apartado: /panel/#sedes, /panel/#nutricion…
+        if (location.hash) open(location.hash.slice(1));
+
+        // Palabra que cambia sobre la foto
+        var words = document.querySelectorAll(".claim .word span"), i = 0;
+        if (!reduce && words.length > 1) {
+          setInterval(function () {
+            var prev = words[i];
+            prev.classList.remove("on"); prev.classList.add("off");
+            i = (i + 1) % words.length;
+            var next = words[i];
+            next.classList.remove("off"); next.classList.add("on");
+            setTimeout(function () { prev.classList.remove("off"); }, 900);
+          }, 2600);
+        }
+      })();
+    </script>
+  </body>
+</html>
