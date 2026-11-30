@@ -6,8 +6,14 @@
     <base href="/" />
     <title>Nutre Mente & Cuerpo | Psicología y Nutrición en Puebla</title>
     <meta name="description" content="Psicología y nutrición en Puebla, en una sola pantalla: conoce al equipo, las sedes y agenda por WhatsApp." />
-    <!-- Ejemplo en revisión: que Google no lo indexe hasta aprobarlo -->
-    <meta name="robots" content="noindex" />
+    <link rel="canonical" href="https://nutrementeycuerpo.github.io/panel/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_MX" />
+    <meta property="og:title" content="Nutre Mente & Cuerpo · Todo en una pantalla" />
+    <meta property="og:description" content="Psicología y nutrición en Puebla: servicios, equipo, sedes y agenda por WhatsApp en un solo lugar." />
+    <meta property="og:url" content="https://nutrementeycuerpo.github.io/panel/" />
+    <meta property="og:image" content="https://nutrementeycuerpo.github.io/og-image.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta name="theme-color" content="#052a5c" />
     <link rel="icon" href="favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="apple-touch-icon.png" />
@@ -94,6 +100,7 @@
       .nav-links button:hover, .nav-links a:hover { background: rgba(255,255,255,.14); }
       .nav-links button:active { scale: .95; }
       .nav-links button[aria-expanded="true"] { background: white; color: var(--forest); }
+      .nav-links .nav-full { margin-left: 4px; border: 1px solid rgba(255,255,255,.3); }
       .nav-cta { margin-left: 8px; padding: 12px 18px; border-radius: 999px; background: white; color: var(--forest); font-size: 14px; font-weight: 700; white-space: nowrap; transition: scale .12s ease-out, box-shadow .3s; box-shadow: 0 10px 24px -12px rgba(0,0,0,.5); }
       .nav-cta:active { scale: .95; }
 
@@ -233,6 +240,7 @@
           <button type="button" data-open="sedes" aria-controls="s-sedes" aria-expanded="false">Sedes</button>
           <button type="button" data-open="app" aria-controls="s-app" aria-expanded="false">App</button>
           <button type="button" data-open="preguntas" aria-controls="s-preguntas" aria-expanded="false">Preguntas</button>
+          <a class="nav-full" href="./">Sitio completo</a>
         </div>
         <a class="nav-cta" href="https://wa.me/5212215755446?text=Hola%2C%20quiero%20agendar%20una%20consulta" target="_blank" rel="noreferrer">Agendar</a>
       </nav>

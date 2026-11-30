@@ -579,3 +579,12 @@ html:not(.js) .ar-statement .w { color: var(--ink); }
   .map-card { display: flex; }
   .map-card .contact-map { height: 200px; min-height: 0; }
 }
+
+/* Atajo a la versión rápida (/panel/) en la bienvenida */
+.gate-quick { display: inline-flex; align-items: center; gap: 10px; width: fit-content; margin-top: 22px; padding: 12px 18px; border-radius: 999px;
+  background: rgba(255,255,255,.55); border: 1px solid rgba(255,255,255,.85); color: var(--forest); font-size: 14px; font-weight: 700;
+  backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); transition: background .3s var(--ez), gap .3s var(--ez), scale .12s ease-out; }
+.gate-quick:hover { background: rgba(255,255,255,.85); gap: 14px; }
+.gate-quick:active { scale: .97; }
+.gate-quick svg { width: 16px; stroke: currentColor; stroke-width: 1.8; }
+.area-gate.open .gate-quick { animation: gate-up .8s var(--ez) .5s both; }
