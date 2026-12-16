@@ -588,3 +588,13 @@ html:not(.js) .ar-statement .w { color: var(--ink); }
 .gate-quick:active { scale: .97; }
 .gate-quick svg { width: 16px; stroke: currentColor; stroke-width: 1.8; }
 .area-gate.open .gate-quick { animation: gate-up .8s var(--ez) .5s both; }
+
+/* Tarjeta "próximamente" (Android de Claramente) */
+.ar-sec .ar-card.soon { background: rgba(255,255,255,.25); backdrop-filter: none; -webkit-backdrop-filter: none; border: 1.5px dashed color-mix(in srgb, var(--forest) 45%, transparent); box-shadow: none; }
+.ar-sec .ar-card.soon:hover { transform: none; background: transparent; box-shadow: none; }
+.ar-card.soon:active { scale: 1; }
+.ar-card.soon .ico { background: color-mix(in srgb, var(--forest) 18%, white); color: var(--forest); }
+.soon-tag { display: inline-flex; align-items: center; gap: 8px; width: fit-content; margin-top: auto; padding: 7px 13px; border-radius: 999px; background: color-mix(in srgb, var(--forest) 12%, white); color: var(--forest); font-size: 13px; font-weight: 700; }
+.soon-tag i { width: 7px; height: 7px; border-radius: 50%; background: var(--forest); animation: soon-pulse 1.6s ease-in-out infinite; }
+@keyframes soon-pulse { 50% { opacity: .3; transform: scale(.7); } }
+@media (prefers-reduced-motion: reduce) { .soon-tag i { animation: none; } }
