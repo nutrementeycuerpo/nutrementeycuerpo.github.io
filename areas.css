@@ -691,3 +691,11 @@ a.app-btn.main:hover { background: color-mix(in srgb, var(--c) 88%, black); }
 @media (max-width: 900px) { .calc { grid-template-columns: 1fr; } }
 @media (max-width: 420px) { .calc-grid { grid-template-columns: 1fr; } }
 @media (prefers-reduced-motion: reduce) { .calc-ring { animation: none; } }
+
+/* Barra de Nutrición: acceso a la calculadora */
+.ar-top-links { display: flex; align-items: center; gap: 22px; }
+.ar-top-calc { display: inline-flex; align-items: center; gap: 8px; padding: 9px 16px; border-radius: 999px; background: rgba(255,255,255,.16); border: 1px solid rgba(255,255,255,.35);
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); font-size: 14px; font-weight: 700; transition: background .3s var(--ez), scale .12s ease-out; }
+.ar-top-calc:hover { background: rgba(255,255,255,.28); }
+.ar-top-calc:active { scale: .96; }
+.ar-top-calc svg { width: 17px; height: 17px; }
