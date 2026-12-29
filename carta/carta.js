@@ -10,6 +10,17 @@
     n = n.replace(/[-_+]+/g, ' ').replace(/[^\p{L}\p{M}'’. ]/gu, '').replace(/\s+/g, ' ').trim().slice(0, 32);
     return n.replace(/(^|\s)\p{Ll}/gu, c => c.toUpperCase());
   }
+  const quieto = matchMedia('(prefers-reduced-motion:reduce)').matches;
+  // Separa un título en palabras para que entren una por una.
+  function partir(h) {
+    const t = h.textContent.trim().split(/\s+/);
+    h.textContent = '';
+    t.forEach((p, i) => {
+      const s = document.createElement('span');
+      s.className = 'pal'; s.style.setProperty('--i', i); s.textContent = p;
+      h.append(s, ' ');
+    });
+  }
   function poner() {
     const n = nombre() || document.body.dataset.muestra || '';
     // data-con="{n}, hola" se usa si hay nombre; si no, queda data-sin.
@@ -18,8 +29,72 @@
       e.textContent = n ? e.dataset.con.replace('{n}', n) : e.dataset.sin;
       e.classList.toggle('largo', n.length > 11);
     });
+    document.querySelectorAll('h1,h2:not([aria-live])').forEach(partir);
+    const h = document.querySelector('.hoja');
+    if (h) h.textContent = (n || 'Hola') + ',';
   }
+  // El sobre: se arma aquí con frente y dorso.
+  const sobre = document.getElementById('sobre'), papel = sobre.querySelector('.papel');
+  {
+    const gira = document.createElement('span'), frente = document.createElement('span'), dorso = document.createElement('span');
+    gira.className = 'gira'; frente.className = 'cara frente'; dorso.className = 'cara dorso';
+    frente.append(...papel.childNodes);
+    dorso.innerHTML = '<span class="hoja"></span><span class="bolsa"></span><span class="solapa"></span><span class="sello"><svg viewBox="0 0 40 40"><path d="M20 30C6 21 9 11 15 11q4 0 5 4 1-4 5-4c6 0 9 10-5 19z" fill="#fff"/></svg></span>';
+    gira.append(frente, dorso); papel.append(gira);
+  }
+  // Pétalos y hojas que caen (portada y despedida).
+  const C = window.CARTA, azar = (a, b) => a + Math.random() * (b - a);
+  function lluvia(donde, cuantos) {
+    if (quieto) return;
+    for (let i = 0; i < cuantos; i++) {
+      const s = document.createElement('span'), t = azar(9, 17);
+      s.className = 'cae'; s.setAttribute('aria-hidden', 'true');
+      s.style.cssText = `left:${azar(0, 100)}%;--x:${azar(-80, 80)}px;--r:${azar(200, 700)}deg;animation-duration:${t}s;animation-delay:${-azar(0, t)}s;background:${C.colores[i % C.colores.length]};border-radius:${C.petalo}`;
+      donde.append(s);
+    }
+  }
+  lluvia(sobre, 16);
+  lluvia(document.getElementById('fin'), 12);
+  // Confeti que sale de un elemento.
+  C.fiesta = (el, cuantos = 22) => {
+    if (quieto || !el.animate) return;
+    const r = el.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2;
+    for (let i = 0; i < cuantos; i++) {
+      const s = document.createElement('span'), a = azar(0, 6.28), d = azar(60, 190);
+      s.style.cssText = `position:fixed;z-index:7;left:${x}px;top:${y}px;width:13px;height:13px;pointer-events:none;background:${C.colores[i % C.colores.length]};border-radius:${C.petalo}`;
+      document.body.append(s);
+      s.animate([{ transform: 'translate(-50%,-50%) scale(.3)', opacity: 1 },
+        { transform: `translate(${Math.cos(a) * d}px,${Math.sin(a) * d - 50}px) rotate(${azar(90, 400)}deg)`, opacity: 1, offset: .55 },
+        { transform: `translate(${Math.cos(a) * d * 1.2}px,${Math.sin(a) * d + 130}px) rotate(${azar(300, 800)}deg)`, opacity: 0 }],
+        { duration: azar(1100, 1900), easing: 'cubic-bezier(.15,.7,.4,1)' }).onfinish = () => s.remove();
+    }
+  };
   poner();
+  // Ola arriba de cada sección, con el color de la anterior.
+  const partes = [...document.querySelectorAll('main section')];
+  partes.forEach((s, i) => {
+    if (!i) return;
+    const o = document.createElement('span'), antes = partes[i - 1];
+    o.className = 'onda'; o.setAttribute('aria-hidden', 'true');
+    o.innerHTML = '<svg viewBox="0 0 800 40" preserveAspectRatio="none"><path d="M0 0h800v20q-50 20-100 0t-100 0-100 0-100 0-100 0-100 0-100 0-100 0z"/></svg>';
+    o.querySelector('path').style.fill = antes.dataset.pie || getComputedStyle(antes).backgroundColor;
+    s.append(o);
+  });
+  // va: se está viendo (corre su animación). vio: ya se vio una vez.
+  const vista = new IntersectionObserver(l => l.forEach(e => {
+    e.target.classList.toggle('va', e.isIntersecting);
+  }), { rootMargin: '10% 0px' });
+  const centro = new IntersectionObserver(l => l.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('vio'); centro.unobserve(e.target); }
+  }), { rootMargin: '-28% 0px -28% 0px' });
+  const titulos = new IntersectionObserver(l => l.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('dicho'); titulos.unobserve(e.target); }
+  }), { rootMargin: '0px 0px -12% 0px' });
+  const avance = document.createElement('div');
+  avance.id = 'avance'; document.body.append(avance);
+  addEventListener('scroll', () => {
+    avance.style.transform = `scaleX(${scrollY / Math.max(1, raiz.scrollHeight - innerHeight)})`;
+  }, { passive: true });
   addEventListener('hashchange', poner);
 
   // Textos que aparecen al llegar
@@ -76,15 +151,18 @@
   const cuerpo = document.querySelector('main');
   cuerpo.inert = true;
   function abrir(conMusica) {
-    if (raiz.classList.contains('abierta')) return;
+    if (raiz.classList.contains('abriendo')) return;
     scrollTo(0, 0);
-    raiz.classList.add('abierta');
-    cuerpo.inert = false;
+    raiz.classList.add('abriendo');
+    const t = quieto ? 0 : 2150;
     if (conMusica) musica(true);
+    setTimeout(() => { raiz.classList.add('abierta'); cuerpo.inert = false; }, t);
     setTimeout(() => {
+      partes.forEach(e => { vista.observe(e); centro.observe(e); });
+      document.querySelectorAll('h1,h2').forEach(e => titulos.observe(e));
       document.querySelectorAll('.ver').forEach(e => mira.observe(e));
       document.querySelector('h1').focus({ preventScroll: true });
-    }, 900);
+    }, t + 450);
   }
   document.querySelectorAll('[data-abrir]').forEach(b => b.onclick = () => abrir(b.dataset.abrir === 'musica'));
 })();

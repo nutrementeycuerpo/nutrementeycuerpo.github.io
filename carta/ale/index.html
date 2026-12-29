@@ -19,50 +19,75 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Caveat:wght@600;700&family=Quicksand:wght@700&display=swap">
-<link rel="stylesheet" href="../carta.css">
+<link rel="stylesheet" href="../carta.css?v=3">
 <script>document.documentElement.classList.add('js')</script>
 <style>
-:root{--noche:#0b442c;--portada:#0b442c;--tinta:#0d2b1d;--acento:#ffb03a;--sobre-acento:#2b1800;--titulo:700 40px "Quicksand",system-ui,sans-serif;--papel:#fff;--tinta-sobre:#0b442c;--raya1:#e8573f;--raya2:#17794f}
+:root{--noche:#0b442c;--portada:#0b442c;--portada2:#17794f;--papel2:#e6f2ea;--pliegue:#f1f8f3;--dentro:#c9e4d3;--tinta:#0d2b1d;--acento:#ffb03a;--sobre-acento:#2b1800;--titulo:700 40px "Quicksand",system-ui,sans-serif;--papel:#fff;--tinta-sobre:#0b442c;--raya1:#e8573f;--raya2:#17794f}
 #hola{background:#17794f}
-#hola svg{position:absolute;inset:auto 0 0;width:100%;height:auto;min-height:26%;max-height:40%}
-#hola .t{position:relative;display:grid;gap:22px;justify-items:center;margin-bottom:22vh}
+#hola .mesa{position:absolute;inset:auto 0 0;width:100%;height:auto;min-height:26%;max-height:40%}
+#hola .t{position:relative;display:grid;gap:22px;justify-items:center;margin-bottom:20svh}
+#hola .picado{position:absolute;top:0;left:0;width:100%;height:112px}
+.pp{transform-origin:50% 0;animation:mece 3.4s ease-in-out infinite alternate}@keyframes mece{from{transform:rotate(-3.5deg) skewX(4deg)}to{transform:rotate(3.5deg) skewX(-4deg)}}
+.mesa .fr{transform-box:fill-box;transform-origin:50% 100%}.js .mesa .fr{transform:translateY(-420px);transition:transform .9s cubic-bezier(.3,1.35,.5,1)}.js .vio .mesa .fr{transform:none}.mesa .fr:nth-of-type(2){transition-delay:.25s}.mesa .fr:nth-of-type(3){transition-delay:.45s}
 #nota{background:#e8f4ec}
-#nota .t{display:grid;gap:30px;justify-items:center}
+#nota .t{display:grid;gap:clamp(14px,2.6svh,28px);justify-items:center}
 #nota h2{max-width:15ch}
+.vapor2{animation:sube 2.4s ease-in-out infinite}@keyframes sube{0%{opacity:0;transform:translateY(8px)}50%{opacity:.8}100%{opacity:0;transform:translateY(-12px)}}
+#bas{width:min(210px,50vw,25svh)}#bas .ag{transform-box:view-box;transform-origin:100px 74px;transform:rotate(-70deg)}
+.vio #bas .ag{animation:pesa 2.6s cubic-bezier(.3,0,.3,1) .3s forwards}@keyframes pesa{0%{transform:rotate(-70deg)}25%{transform:rotate(62deg)}45%{transform:rotate(-38deg)}62%{transform:rotate(24deg)}78%{transform:rotate(-12deg)}100%{transform:rotate(0)}}
+#bas .co{transform-origin:50% 50%;transform:scale(0)}.vio #bas .co{animation:brota .7s cubic-bezier(.2,1.8,.4,1) 2.7s forwards,palpita 1.3s ease-in-out 3.5s infinite}
+@keyframes brota{to{transform:scale(1)}}@keyframes palpita{0%,100%{transform:scale(1)}50%{transform:scale(1.18)}}
 #ponche{background:#f7a531;color:#2b1800;gap:16px;padding-block:56px 76px}
-#olla{width:min(400px,84vw);height:auto;overflow:visible}
+#ponche h2+p{margin-top:-4px}
+#olla{width:min(390px,82vw,46svh);height:auto;overflow:visible}
 #olla .f{opacity:0;translate:0 -190px;transition:translate .7s cubic-bezier(.5,0,.8,.6),opacity .15s}
 #olla .f.va{opacity:1;translate:0 0}
 .vapor{opacity:.25;transition:opacity 1s}.lista .vapor{opacity:.95}
+.salta{animation:salta .55s}@keyframes salta{30%{transform:scale(1.05,.93)}60%{transform:scale(.97,1.04)}}
+#olla{transform-origin:50% 100%}#olla .f>*{animation:nada 2.6s ease-in-out infinite alternate}@keyframes nada{to{translate:0 5px}}
 .vapor path{animation:vap 4s ease-in-out infinite alternate}
 @keyframes vap{to{transform:translate(9px,-12px)}}
 #dice{min-height:3.2em;display:grid;place-items:center;font-weight:700;font-size:21px;line-height:1.35}
-.ing{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;max-width:560px}
-.ing button{width:92px;min-height:100px;padding:8px 2px;border:0;border-radius:18px;background:#fff;color:#2b1800;font-size:15px;font-weight:700;transition:scale .2s}
+.ing{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;width:min(520px,100%)}
+.ing button{min-height:88px;padding:8px 2px;border:0;border-radius:18px;background:#fff;color:#2b1800;font-size:clamp(12px,3.5vw,15px);font-weight:700;transition:scale .2s}
 .ing button:active{scale:.94}.ing button[aria-pressed=true]{background:#ffd999}
-.ing svg{display:block;width:52px;height:52px;margin:0 auto 4px}
+.ing button:not([aria-pressed=true]) svg{animation:invita 2.8s ease-in-out infinite}.ing button:nth-child(2n) svg{animation-delay:.4s}@keyframes invita{0%,70%,100%{rotate:0deg}78%{rotate:-12deg}88%{rotate:12deg}}
+.ing svg{display:block;width:min(52px,100%);height:auto;margin:0 auto 4px}
 #cena{background:#b3362b;color:#fff}
+#brin{width:min(330px,80vw,40svh)}#brin .a{transform-origin:50% 100%;animation:brindaA 2.8s ease-in-out infinite}#brin .b{transform-origin:50% 100%;animation:brindaB 2.8s ease-in-out infinite}
+@keyframes brindaA{0%,30%,100%{transform:rotate(-7deg)}45%,55%{transform:translateX(9px) rotate(9deg)}}@keyframes brindaB{0%,30%,100%{transform:rotate(7deg)}45%,55%{transform:translateX(-9px) rotate(-9deg)}}
+#brin .ch{transform-origin:50% 50%;animation:chispa 2.8s ease-out infinite}@keyframes chispa{0%,43%{transform:scale(0);opacity:1}62%{transform:scale(1);opacity:1}80%,100%{transform:scale(1.25);opacity:0}}
+#brin .co1,#brin .co2,#brin .co3{transform-origin:50% 50%;animation:cohete 3.2s ease-out infinite}#brin .co2{animation-delay:1s}#brin .co3{animation-delay:2s}@keyframes cohete{0%{transform:scale(0);opacity:1}45%{transform:scale(1);opacity:1}80%,100%{transform:scale(1.2);opacity:0}}
 #deseos{background:#e8f4ec}
-#deseos ul{list-style:none;display:grid;gap:26px;max-width:720px}
-#deseos li{font:700 clamp(23px,4.6vw,34px)/1.22 Quicksand,sans-serif;color:#17794f;text-wrap:balance}
+#deseos ul{list-style:none;display:grid;gap:clamp(12px,2.4svh,24px);max-width:720px}
+#mata{width:min(230px,52vw,27svh)}#mata .ta{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.6s ease .2s}.vio #mata .ta{stroke-dashoffset:0}
+#mata .ho{transform:scale(0);transition:transform .7s cubic-bezier(.2,1.7,.4,1)}.vio #mata .ho{transform:scale(1)}#mata .iz{transform-origin:100% 100%}#mata .de{transform-origin:0 100%}#mata .fl{transform-origin:50% 50%}
+#mata .todo{transform-origin:50% 100%;animation:brisa 4s ease-in-out infinite alternate}@keyframes brisa{from{transform:rotate(-2.5deg)}to{transform:rotate(2.5deg)}}
+html:not(.js) #mata .ta{stroke-dashoffset:0}html:not(.js) #mata .ho{transform:none}
+#deseos li{font:700 clamp(20px,min(5.4vw,3svh),32px)/1.22 Quicksand,sans-serif;color:#17794f;text-wrap:balance}
 #fin{background:#17794f;padding-bottom:0;justify-content:flex-end;gap:18px}
-#fin img{width:min(560px,96vw);height:auto;display:block;margin-top:8px}
+#fin>:not(.cae):not(.onda){position:relative;z-index:1}#fin{gap:clamp(10px,1.8svh,18px)}#fin img{width:min(560px,96vw,58svh);height:auto;display:block;margin-top:4px}.js #fin img{transform:translateY(70%);transition:transform 1.1s cubic-bezier(.2,1.2,.4,1) .3s}.js #fin.vio img{transform:none}
 #anio{background:#f9c3b8;color:#5a1710}
-#anio ol{list-style:none;margin:0;padding:0;display:grid;gap:34px;width:min(620px,100%);text-align:left}
+#anio ol{list-style:none;margin:0;padding:0;display:grid;gap:clamp(20px,3.6svh,34px);width:min(620px,100%);text-align:left}
 #anio li{display:grid;grid-template-columns:104px 1fr;gap:20px;align-items:center}
 #anio li:nth-child(even){grid-template-columns:1fr 104px;text-align:right}#anio li:nth-child(even) svg{order:1}#anio li:nth-child(even) p{justify-self:end}
-#anio svg{width:104px;height:104px;display:block}#anio b{display:block;font:700 25px/1.2 Quicksand,sans-serif}
-@media(min-width:700px){#anio li,#anio li:nth-child(even){column-gap:36px}#anio li{grid-template-columns:150px 1fr}#anio li:nth-child(even){grid-template-columns:1fr 150px}#anio svg{width:150px;height:150px}}
+#anio li svg{width:104px;height:104px;display:block;animation:bota 3s ease-in-out infinite}#anio li:nth-child(even) svg{animation-delay:-1.5s}@keyframes bota{50%{rotate:5deg;scale:1.06}}
+.js #anio li>*{opacity:0;translate:-60px 0}.js #anio li:nth-child(even)>*{translate:60px 0}.js #anio li.ya>*{opacity:1;translate:0 0}#anio b{display:block;font:700 25px/1.2 Quicksand,sans-serif}
+@media(min-width:700px){#anio li,#anio li:nth-child(even){column-gap:36px}#anio li{grid-template-columns:150px 1fr}#anio li:nth-child(even){grid-template-columns:1fr 150px}#anio li svg{width:150px;height:150px}}
 #aprendi{background:#0b442c}
+#cosas{width:min(340px,86vw)}#cosas g.c{animation:flo 3.2s ease-in-out infinite alternate}#cosas g.c:nth-child(2){animation-delay:-1.1s}#cosas g.c:nth-child(3){animation-delay:-2.2s}#cosas g.c:nth-child(4){animation-delay:-.6s}@keyframes flo{from{transform:translateY(-8px) rotate(-4deg)}to{transform:translateY(8px) rotate(4deg)}}
+#cosas .mi{transform-box:view-box;transform-origin:42px 46px;animation:hora 4s linear infinite}@keyframes hora{to{transform:rotate(1turn)}}
 #frases{background:#ffd166;color:#2b1800}
 .cartas{display:grid;gap:12px;width:min(620px,100%)}
-.cartas button{min-height:96px;padding:16px 22px;border:0;border-radius:18px;background:#fff;color:#2b1800;font:700 clamp(20px,4.6vw,26px)/1.25 Quicksand,sans-serif;text-wrap:balance}
+.cartas button{min-height:clamp(70px,11svh,96px);padding:12px 20px;transition:transform .5s,background-color .25s;border:0;border-radius:18px;background:#fff;color:#2b1800;font:700 clamp(20px,4.6vw,26px)/1.25 Quicksand,sans-serif;text-wrap:balance}
+.js .cartas button{transform:perspective(900px) rotateX(-70deg);opacity:0}.js .vio .cartas button{transform:none;opacity:1;transition:transform .7s cubic-bezier(.2,1.3,.4,1),opacity .4s,background-color .25s}.vio .cartas button:nth-child(2){transition-delay:.12s,.12s,0s}.vio .cartas button:nth-child(3){transition-delay:.24s,.24s,0s}.vio .cartas button:nth-child(4){transition-delay:.36s,.36s,0s}
 .cartas s{text-decoration:none;background:linear-gradient(#b3362b 0 0) 0 55%/0 3px no-repeat;transition:background-size .5s}
 .cartas .ya{background:#17794f;color:#fff}.cartas .ya s{display:none}.cartas button:not(.ya) i{display:none}.cartas i{font-style:normal}
 #enero{background:#f7a531;color:#2b1800}
 #enero div{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;max-width:640px}
-#enero div button{min-height:56px;padding:12px 24px;border:0;border-radius:99px;background:#fff;color:#2b1800;font-weight:700}
-#enero div [aria-pressed=true]{background:#17794f;color:#fff}
+#enero div button{min-height:clamp(48px,7svh,56px);padding:10px 22px;transition:scale .3s cubic-bezier(.2,1.8,.4,1),background-color .3s,color .3s;border:0;border-radius:99px;background:#fff;color:#2b1800;font-weight:700}
+.js #enero div button{scale:0}.js #enero.vio div button{scale:1}#enero div button:nth-child(2){transition-delay:.08s}#enero div button:nth-child(3){transition-delay:.16s}#enero div button:nth-child(4){transition-delay:.24s}#enero div button:nth-child(5){transition-delay:.32s}
+#enero.vio div [aria-pressed=true]{scale:1.07;transition-delay:0s}#enero div [aria-pressed=true]{background:#17794f;color:#fff}
 #dicho{min-height:3.2em;font-weight:700}
 </style>
 </head>
@@ -76,16 +101,18 @@
   <div class="acciones"><button class="boton" data-abrir="musica">Abrir con música</button><button class="liso" data-abrir="silencio">Abrir sin música</button></div>
 </div>
 <main>
-<section id="hola" class="oscuro">
+<section id="hola" class="oscuro" data-pie="#e8573f">
   <div class="t ver"><h1 tabindex="-1" data-con="{n}, siéntate un momento.">Siéntate un momento.</h1><p>Quiero contarte algo que no sale en la báscula.</p></div>
-  <svg viewBox="0 0 1200 330" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+  <svg class="picado" viewBox="0 0 1200 112" preserveAspectRatio="xMidYMin slice" aria-hidden="true"><g class="pp" style="animation-delay:-0.0s"><path d="M0 8h122v70l-15 14-15-14-16 14-15-14-15 14-16-14-15 14-15-14z" fill="#ffb03a"/><g fill="#17794f"><circle cx="61" cy="40" r="11"/><path d="M22 30l10 10-10 10-10-10zM100 30l10 10-10 10-10-10zM42 64h38v5H42z"/></g></g><g class="pp" style="animation-delay:-0.7s"><path d="M134 8h122v70l-15 14-15-14-16 14-15-14-15 14-16-14-15 14-15-14z" fill="#e8573f"/><g fill="#17794f"><circle cx="195" cy="40" r="11"/><path d="M156 30l10 10-10 10-10-10zM234 30l10 10-10 10-10-10zM176 64h38v5H176z"/></g></g><g class="pp" style="animation-delay:-1.4s"><path d="M268 8h122v70l-15 14-15-14-16 14-15-14-15 14-16-14-15 14-15-14z" fill="#f78fa3"/><g fill="#17794f"><circle cx="329" cy="40" r="11"/><path d="M290 30l10 10-10 10-10-10zM368 30l10 10-10 10-10-10zM310 64h38v5H310z"/></g></g><g class="pp" style="animation-delay:-2.1s"><path d="M402 8h122v70l-15 14-15-14-16 14-15-14-15 14-16-14-15 14-15-14z" fill="#fff"/><g fill="#17794f"><circle cx="463" cy="40" r="11"/><path d="M424 30l10 10-10 10-10-10zM502 30l10 10-10 10-10-10zM444 64h38v5H444z"/></g></g><g class="pp" style="animation-delay:-2.8s"><path d="M536 8h122v70l-15 14-15-14-16 14-15-14-15 14-16-14-15 14-15-14z" fill="#ffd166"/><g fill="#17794f"><circle cx="597" cy="40" r="11"/><path d="M558 30l10 10-10 10-10-10zM636 30l10 10-10 10-10-10zM578 64h38v5H578z"/></g></g><g class="pp" style="animation-delay:-3.5s"><path d="M670 8h122v70l-15 14-15-14-16 14-15-14-15 14-16-14-15 14-15-14z" fill="#e8573f"/><g fill="#17794f"><circle cx="731" cy="40" r="11"/><path d="M692 30l10 10-10 10-10-10zM770 30l10 10-10 10-10-10zM712 64h38v5H712z"/></g></g><g class="pp" style="animation-delay:-4.2s"><path d="M804 8h122v70l-15 14-15-14-16 14-15-14-15 14-16-14-15 14-15-14z" fill="#ffb03a"/><g fill="#17794f"><circle cx="865" cy="40" r="11"/><path d="M826 30l10 10-10 10-10-10zM904 30l10 10-10 10-10-10zM846 64h38v5H846z"/></g></g><g class="pp" style="animation-delay:-4.9s"><path d="M938 8h122v70l-15 14-15-14-16 14-15-14-15 14-16-14-15 14-15-14z" fill="#f78fa3"/><g fill="#17794f"><circle cx="999" cy="40" r="11"/><path d="M960 30l10 10-10 10-10-10zM1038 30l10 10-10 10-10-10zM980 64h38v5H980z"/></g></g><g class="pp" style="animation-delay:-5.6s"><path d="M1072 8h122v70l-15 14-15-14-16 14-15-14-15 14-16-14-15 14-15-14z" fill="#fff"/><g fill="#17794f"><circle cx="1133" cy="40" r="11"/><path d="M1094 30l10 10-10 10-10-10zM1172 30l10 10-10 10-10-10zM1114 64h38v5H1114z"/></g></g><path d="M0 8h1200" stroke="#fff" stroke-width="3"/></svg>
+  <svg class="mesa" viewBox="0 0 1200 330" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
     <path d="M0 150h1200v180H0z" fill="#e8573f"/><path d="M0 150h1200v22H0z" fill="#fff"/><path d="M0 172l30 34 30-34 30 34 30-34 30 34 30-34 30 34 30-34 30 34 30-34 30 34 30-34 30 34 30-34 30 34 30-34 30 34 30-34 30 34 30-34 30 34 30-34 30 34 30-34 30 34 30-34 30 34 30-34 30 34 30-34 30 34 30-34 30 34 30-34 30 34 30-34 30 34 30-34 30 34 30-34z" fill="#fff"/>
-    <g><path d="M520 60h120v70q0 30-30 30h-60q-30 0-30-30z" fill="#a4502b"/><path d="M640 78q38 0 38 28t-42 28" fill="none" stroke="#a4502b" stroke-width="13"/><ellipse cx="580" cy="60" rx="60" ry="13" fill="#7a3518"/><ellipse cx="580" cy="62" rx="50" ry="9" fill="#d9782d"/><path d="M523 96h114" stroke="#ffd999" stroke-width="5" stroke-dasharray="3 11" stroke-linecap="round"/><path d="M560 36q-12-14 0-26M598 36q-12-14 0-30" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".7"/></g>
-    <g><circle cx="430" cy="124" r="34" fill="#ff9d2e"/><circle cx="376" cy="134" r="27" fill="#f58a1f"/><path d="M430 92q4-16 20-16-2 14-20 16" fill="#9fdc7f"/></g>
-    <g><circle cx="742" cy="124" r="33" fill="#d63a3a"/><path d="M742 98q-2-14 6-22" stroke="#5b2a14" stroke-width="5" fill="none"/><path d="M746 88q14-14 28-4-12 12-28 4" fill="#9fdc7f"/><circle cx="800" cy="136" r="24" fill="#a9cf5a"/></g>
+    <g class="fr"><path d="M520 60h120v70q0 30-30 30h-60q-30 0-30-30z" fill="#a4502b"/><path d="M640 78q38 0 38 28t-42 28" fill="none" stroke="#a4502b" stroke-width="13"/><ellipse cx="580" cy="60" rx="60" ry="13" fill="#7a3518"/><ellipse cx="580" cy="62" rx="50" ry="9" fill="#d9782d"/><path d="M523 96h114" stroke="#ffd999" stroke-width="5" stroke-dasharray="3 11" stroke-linecap="round"/><path class="vapor2" d="M560 36q-12-14 0-26M598 36q-12-14 0-30" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".7"/></g>
+    <g class="fr"><circle cx="430" cy="124" r="34" fill="#ff9d2e"/><circle cx="376" cy="134" r="27" fill="#f58a1f"/><path d="M430 92q4-16 20-16-2 14-20 16" fill="#9fdc7f"/></g>
+    <g class="fr"><circle cx="742" cy="124" r="33" fill="#d63a3a"/><path d="M742 98q-2-14 6-22" stroke="#5b2a14" stroke-width="5" fill="none"/><path d="M746 88q14-14 28-4-12 12-28 4" fill="#9fdc7f"/><circle cx="800" cy="136" r="24" fill="#a9cf5a"/></g>
   </svg>
 </section>
 <section id="nota"><div class="t ver">
+  <svg class="dib" id="bas" viewBox="0 0 200 142" aria-hidden="true"><path d="M44 38h112q16 0 18 16l8 66q2 16-14 16H32q-16 0-14-16l8-66q2-16 18-16z" fill="#17794f"/><path d="M44 96h112l5 28H39z" fill="#0f5c3b"/><circle cx="100" cy="66" r="38" fill="#fff"/><path d="M72 66a28 28 0 0 1 56 0" fill="none" stroke="#b9dcc8" stroke-width="6" stroke-dasharray="2 8.8"/><path class="ag" d="M100 74V44" stroke="#e8573f" stroke-width="5" stroke-linecap="round"/><circle cx="100" cy="74" r="6" fill="#0b442c"/><path class="co" d="M100 32C74 16 80 0 90 0q8 0 10 8 2-8 10-8c10 0 16 16-10 32z" fill="#e8573f"/></svg>
   <h2>En consulta anotamos números.</h2>
   <p>Pero yo también me fijo en otras cosas: en quien regresa después de una semana que no salió, en quien pregunta en lugar de rendirse, en quien hace lo que puede con el tiempo que tiene.</p>
   <p>Eso no lo mide ningún aparato. Y es lo que sostiene todo lo demás.</p>
@@ -115,13 +142,15 @@
   <p id="dice" aria-live="polite">¿Con cuál empiezas?</p>
   <div class="ing" id="ing"></div>
 </section>
-<section id="aprendi" class="oscuro"><div class="ver" style="display:grid;gap:28px;justify-items:center">
+<section id="aprendi" class="oscuro"><div class="ver" style="display:grid;gap:clamp(14px,2.6svh,28px);justify-items:center">
+  <svg class="dib" id="cosas" viewBox="0 0 340 92" aria-hidden="true"><g class="c"><circle cx="42" cy="46" r="31" fill="#fff"/><circle cx="42" cy="46" r="31" fill="none" stroke="#ffb03a" stroke-width="6"/><path d="M42 46h12" stroke="#0b442c" stroke-width="5" stroke-linecap="round"/><path class="mi" d="M42 46V26" stroke="#e8573f" stroke-width="4" stroke-linecap="round"/></g><g class="c"><circle cx="127" cy="46" r="30" fill="#f78fa3"/><path d="M127 16v60M97 46h60" stroke="#fff" stroke-width="4"/><path d="M106 25q21 21 0 42M148 25q-21 21 0 42" fill="none" stroke="#fff" stroke-width="4"/></g><g class="c"><path d="M180 62q2-38 33-38t33 38z" fill="#ffd166"/><path d="M186 40q6-12 14-6 6-12 14-4 8-8 14 3 9-3 12 9" fill="none" stroke="#5da04a" stroke-width="8" stroke-linecap="round"/><path d="M180 64q4-32 33-32t33 32z" fill="#ffb03a"/><g fill="#e08a1e"><circle cx="202" cy="50" r="3"/><circle cx="218" cy="44" r="3"/><circle cx="228" cy="55" r="3"/></g></g><g class="c"><path d="M268 46l31-26 31 26v30h-62z" fill="#fff"/><path d="M262 48l37-32 37 32" fill="none" stroke="#e8573f" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M291 76V56h16v20z" fill="#17794f"/></g></svg>
   <h2>Yo también aprendo en cada consulta</h2>
   <p>Aprendo que detrás de un plan hay turnos largos, hijos, antojos, cansancio y domingos en casa de la abuela.</p>
   <p>Por eso, cuando algo no sale, mi primera pregunta no es qué hiciste mal. Es qué le falta al plan para que te quede.</p>
   <p><b>Tú no tienes que caber en un plan. El plan tiene que caber contigo.</b></p>
 </div></section>
-<section id="cena"><div class="ver" style="display:grid;gap:26px;justify-items:center">
+<section id="cena"><div class="ver" style="display:grid;gap:clamp(14px,2.6svh,26px);justify-items:center">
+  <svg class="dib" id="brin" viewBox="0 0 300 190" aria-hidden="true"><g fill="none" stroke-width="5" stroke-linecap="round"><path class="co1" d="M50 22v12M50 66v12M22 50h12M66 50h12M30 30l9 9M61 61l9 9M70 30l-9 9M39 61l-9 9" stroke="#ffd166"/><path class="co2" d="M250 12v12M250 56v12M222 40h12M266 40h12M230 20l9 9M261 51l9 9M270 20l-9 9M239 51l-9 9" stroke="#f9c3b8"/><path class="co3" d="M150 0v9M150 34v9M128 21h9M163 21h9M135 6l6 6M159 30l6 6M165 6l-6 6M141 30l-6 6" stroke="#fff"/><path class="ch" d="M150 50v14M132 58l7 9M168 58l-7 9" stroke="#ffd166"/></g><g class="a"><path d="M84 74h58l-5 44q-4 22-24 22t-24-22z" fill="#fff" opacity=".28"/><path d="M87 96h52l-3 22q-4 20-23 20t-24-20z" fill="#ffd166"/><path d="M84 74h58l-5 44q-4 22-24 22t-24-22zM113 140v34M92 176h42" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></g><g class="b"><path d="M158 74h58l-5 44q-4 22-24 22t-24-22z" fill="#fff" opacity=".28"/><path d="M161 96h52l-3 22q-4 20-23 20t-24-20z" fill="#ffd166"/><path d="M158 74h58l-5 44q-4 22-24 22t-24-22zM187 140v34M166 176h42" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></g></svg>
   <h2>¿Y la cena de fin de año?</h2>
   <p>Disfrútala. Con tu gente, con lo que más te gusta y sin culpa.</p>
   <p>Una noche no borra meses de trabajo, y no tienes que compensarla al día siguiente.</p>
@@ -131,7 +160,7 @@
   <h2>Frases que se pueden quedar en 2026</h2><p>Tócalas para cambiarlas.</p>
   <div class="cartas" aria-live="polite"><button><s>«El lunes empiezo»</s><i>Empiezo en la siguiente comida.</i></button><button><s>«Ya la regué, ya qué»</s><i>Fue una comida. Sigue la que viene.</i></button><button><s>«Me lo tengo que ganar»</s><i>Comer no es un premio.</i></button><button><s>«No tengo fuerza de voluntad»</s><i>Me falta un plan que me quede.</i></button></div>
 </section>
-<section id="deseos"><h2 data-con="Para tu 2027, {n}:">Para tu 2027:</h2>
+<section id="deseos"><svg class="dib" id="mata" viewBox="0 0 200 170" aria-hidden="true"><g class="todo"><path class="ta" pathLength="1" d="M100 130Q92 90 100 34" fill="none" stroke="#2f7a3a" stroke-width="7" stroke-linecap="round"/><path class="ho iz" style="transition-delay:.7s" d="M97 106Q60 108 50 78q38-4 47 28z" fill="#5da04a"/><path class="ho de" style="transition-delay:1s" d="M97 88q8-34 48-32-6 34-48 32z" fill="#17794f"/><path class="ho iz" style="transition-delay:1.3s" d="M97 66Q66 64 60 38q32 0 37 28z" fill="#17794f"/><g class="ho fl" style="transition-delay:1.7s"><g fill="#e8573f"><circle cx="100" cy="14" r="11"/><circle cx="117" cy="27" r="11"/><circle cx="110" cy="46" r="11"/><circle cx="90" cy="46" r="11"/><circle cx="83" cy="27" r="11"/></g><circle cx="100" cy="31" r="10" fill="#ffd166"/></g></g><path d="M62 124h76l-8 40q-1 6-7 6H77q-6 0-7-6z" fill="#a4502b"/><path d="M56 118h88v14H56z" fill="#c9703f"/></svg><h2 data-con="Para tu 2027, {n}:">Para tu 2027:</h2>
   <ul class="ver"><li>Comida que te guste y te caiga bien.</li><li>Un plan que quepa en tu vida, y no al revés.</li><li>Fuerza para lo que te emociona.</li><li>Paciencia, porque el cuerpo lleva su propio ritmo.</li></ul>
 </section>
 <section id="enero">
@@ -151,7 +180,7 @@
 </main>
 <button id="musica" aria-label="Música" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4.5 20 2v14.2a3.3 3.3 0 1 1-2-3V6.8L11 8.4v10.3a3.3 3.3 0 1 1-2-3z"/><line x1="3" y1="3" x2="21" y2="21" stroke="#c02626" stroke-width="2.6" stroke-linecap="round"/></svg></button>
 <script>
-window.CARTA={musica:{pulso:.3,patron:[0,2,3,2,4,2],acordes:[[55,59,62],[52,55,59],[60,64,67],[50,54,57]]}};
+window.CARTA={colores:['#ffb03a','#e8573f','#f78fa3','#9fdc7f','#ffd166'],petalo:'0 80% 0 80%',musica:{pulso:.3,patron:[0,2,3,2,4,2],acordes:[[55,59,62],[52,55,59],[60,64,67],[50,54,57]]}};
 {
 const I=[
  ['Tejocote','Las veces que volviste a empezar.',[125,100],'<circle r="15" fill="#f39a1e"/><circle cx="-5" cy="-5" r="4" fill="#ffc766"/><path d="M-4-14l4 5 4-5" stroke="#6b3a12" stroke-width="3" fill="none"/>'],
@@ -165,16 +194,17 @@ $('ing').innerHTML=I.map(([n,,,d])=>`<button aria-pressed="false"><svg viewBox="
 const F=document.querySelectorAll('.f');
 [...$('ing').children].forEach((b,i)=>b.onclick=()=>{
   va.add(i);F[i].classList.add('va');b.setAttribute('aria-pressed','true');$('dice').textContent=I[i][1];
-  if(va.size===I.length&&!$('ponche').classList.contains('lista')){$('ponche').classList.add('lista');setTimeout(()=>$('dice').textContent='Listo. Mira todo lo que cabe en un año.',2600)}
+  setTimeout(()=>{const o=$('olla');o.classList.remove('salta');void o.getBoundingClientRect();o.classList.add('salta')},600);
+  if(va.size===I.length&&!$('ponche').classList.contains('lista')){$('ponche').classList.add('lista');setTimeout(()=>{$('dice').textContent='Listo. Mira todo lo que cabe en un año.';CARTA.fiesta($('olla'),34)},2600)}
 });
 }
 </script>
 <script>{
-document.querySelectorAll('.cartas button').forEach(b=>b.onclick=()=>b.classList.toggle('ya'));
+document.querySelectorAll('.cartas button').forEach(b=>b.onclick=()=>{if(!b.animate||matchMedia('(prefers-reduced-motion:reduce)').matches)return b.classList.toggle('ya');b.animate([{transform:'perspective(900px) rotateX(0)'},{transform:'perspective(900px) rotateX(90deg)'}],{duration:190,easing:'ease-in'}).onfinish=()=>{b.classList.toggle('ya');b.animate([{transform:'perspective(900px) rotateX(-90deg)'},{transform:'none'}],{duration:320,easing:'cubic-bezier(.2,1.6,.4,1)'})};if(!b.classList.contains('ya'))CARTA.fiesta(b,10)});
 const op=document.querySelectorAll('#enero div button'),wa=document.querySelector('#fin .boton'),url=wa.href;
-op.forEach(b=>b.onclick=()=>{op.forEach(o=>o.setAttribute('aria-pressed',o===b));
+op.forEach(b=>b.onclick=()=>{op.forEach(o=>o.setAttribute('aria-pressed',o===b));CARTA.fiesta(b);
   document.getElementById('dicho').textContent='Con eso basta para empezar. Si contestas la carta, ya va en tu mensaje.';
   wa.href=url+encodeURIComponent(' En enero quiero empezar por esto: '+b.textContent.toLowerCase()+'.')});
 }</script>
-<script src="../carta.js"></script>
+<script src="../carta.js?v=3"></script>
 </body></html>
