@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="es-MX"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Enviar mis cartas</title>
+<link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Quicksand:wght@700&display=swap">
+<style>
+:root{--c:#08418b;--f:#e9f0fa;--l:#c4d3ea}
+[data-q=ale]{--c:#17794f;--f:#e8f4ec;--l:#b9dcc8}[data-q=ross]{--c:#b8326c;--f:#fdeaf2;--l:#f3bcd2}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;min-height:100svh;background:var(--f);color:#1c1c22;font:18px/1.45 "Atkinson Hyperlegible",system-ui,sans-serif}
+main{max-width:520px;margin:auto;padding:26px 18px calc(40px + env(safe-area-inset-bottom));display:grid;gap:18px}
+section{display:grid;gap:16px}h1{margin:0;font:700 31px/1.12 Quicksand,sans-serif;color:var(--c);text-wrap:balance;overflow-wrap:anywhere}p{margin:0}
+button,.g,input,textarea{font:inherit}button,.g{cursor:pointer;-webkit-tap-highlight-color:transparent}
+.g{width:100%;min-height:64px;padding:14px 20px;border:0;border-radius:18px;background:var(--c);color:#fff;font-size:20px;font-weight:700;display:flex;align-items:center;justify-content:center;text-align:center;text-decoration:none}
+.s{background:#fff;color:var(--c);box-shadow:inset 0 0 0 2px var(--l)}
+.t{min-height:44px;padding:8px;border:0;background:none;color:var(--c);font-weight:700;text-decoration:underline;text-underline-offset:4px;text-align:center}
+.yo{display:flex;gap:14px;align-items:center}.yo img{flex:none;width:76px;height:76px;border-radius:50%}
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:14px}.dos button{padding:20px 10px;border:0;border-radius:22px;background:#fff;font:700 24px Quicksand,sans-serif;color:#1c1c22;box-shadow:inset 0 0 0 2px var(--l)}.dos img{display:block;width:112px;height:112px;border-radius:50%;margin:0 auto 10px}
+form,.caja{display:grid;gap:12px;padding:18px;border-radius:20px;background:#fff}
+label{font-weight:700;display:grid;gap:5px}label small{font-weight:400;font-size:16px}
+input,textarea{width:100%;min-height:54px;padding:12px 14px;border:2px solid var(--l);border-radius:12px;background:#fff;color:inherit;font-weight:400;font-size:18px}
+ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}li{display:grid;grid-template-columns:1fr 48px;gap:4px 8px;align-items:center;padding:8px 8px 8px 14px;border-radius:14px;background:#fff}
+li input{min-height:44px;padding:6px 10px;border-color:transparent;background:var(--f);font-weight:700}li small{grid-column:1;color:#55555f;padding-left:10px}li button{grid-row:1;grid-column:2;width:48px;height:48px;border:0;border-radius:50%;background:none;color:#a02020;font-size:26px;line-height:1}
+.barra{height:12px;border-radius:9px;background:var(--l);overflow:hidden}.barra i{display:block;height:100%;background:var(--c);transition:width .4s}
+.globo{padding:14px 16px;border-radius:4px 18px 18px;background:#fff;white-space:pre-line;overflow-wrap:anywhere;font-size:16px}
+.wa:not(.s){background:#0b7a44}
+details{border-radius:16px;background:#fff}summary{min-height:52px;padding:13px 18px;font-weight:700;color:var(--c);cursor:pointer}details>div{display:grid;gap:4px;padding:0 14px 14px}details .caja{padding:8px 0}
+:focus-visible{outline:3px solid #f08a24;outline-offset:2px}
+</style></head><body><main>
+<section id="p0" hidden><h1>¿Quién eres?</h1><div class="dos"><button data-soy="ale"><img src="ale/cara.webp" alt="">Ale</button><button data-soy="ross"><img src="ross/cara.webp" alt="">Ross</button></div></section>
+
+<section id="p1" hidden>
+  <div class="yo"><img id="cara" alt=""><h1 id="hola"></h1></div>
+  <button class="g" id="cont" hidden>Elegir de mis contactos</button>
+  <form id="uno" autocomplete="off"><label>Nombre del paciente<input id="nom" maxlength="32" autocapitalize="words" enterkeyhint="next"></label><label>WhatsApp <small>Si lo dejas vacío, eliges el chat al enviar.</small><input id="tel" type="tel" inputmode="tel" placeholder="221 123 4567"></label><button class="g s">Agregar</button></form>
+  <p id="aviso" role="status"></p>
+  <div id="hay" style="display:grid;gap:14px"><h2 id="cuantos" style="margin:0;font:700 22px Quicksand,sans-serif"></h2><ul id="lista"></ul><button class="g" id="ir"></button></div>
+  <a class="t" id="ver" target="_blank" rel="noopener">Ver mi carta</a>
+  <a class="t" id="prueba" target="_blank" rel="noopener">Mandarme una de prueba</a>
+  <details><summary>Más opciones</summary><div>
+  <button class="t" id="sube">Subir archivo de contactos</button><input type="file" id="arch" accept=".vcf,.csv,.txt,text/vcard,text/x-vcard,text/csv" multiple hidden>
+  <button class="t" id="edita" aria-expanded="false">Cambiar el mensaje</button>
+  <div class="caja" id="ed" hidden><label>Mensaje<textarea id="msj" rows="8"></textarea></label><p>{nombre} y {enlace} se llenan solos.</p><button class="t" id="orig">Volver al mensaje original</button></div>
+  <button class="t" id="cambia">No soy yo</button></div></details>
+  <p style="font-size:16px">La lista se queda en este teléfono para que no la pierdas. Al terminar la puedes borrar.</p>
+</section>
+
+<section id="p2" hidden>
+  <div class="barra"><i id="av"></i></div><p id="van"></p>
+  <h1 id="para" tabindex="-1"></h1>
+  <div class="globo" id="globo"></div>
+  <a class="g wa" id="abre" target="_blank" rel="noopener"></a>
+  <div id="listo" style="display:grid;gap:12px"><button class="g" id="si">Ya la envié, siguiente</button></div>
+  <button class="t" id="salta">Saltar por ahora</button><button class="t" id="atras">Volver a la lista</button>
+</section>
+
+<section id="p3" hidden><h1 id="fin" tabindex="-1"></h1><p id="fint"></p><button class="g" id="faltan"></button><button class="g s" id="mas">Agregar más pacientes</button><button class="t" id="borra">Borrar la lista de este teléfono</button></section>
+
+<script>
+{
+const $=i=>document.getElementById(i),R='https://nutrementeycuerpo.github.io/carta/',base=/github\.io$/.test(location.hostname)?new URL('./',location.href).href:R;
+const M={ale:'Hola, {nombre} 🍊 Soy Ale. Antes de que acabe el año te escribí unas líneas. Ábrelas cuando tengas un ratito:\n{enlace}\n\nSi prefieres no recibir mensajes así, contéstame BAJA.',
+ross:'Hola, {nombre} 🌷 Soy Ross. Te escribí una carta para cerrar el año. Léela con calma, cuando quieras:\n{enlace}\n\nSi prefieres no recibir mensajes así, contéstame BAJA.'};
+let q='',L=[],m='',act=-1,saltos=new Set();
+const lee=k=>{try{return JSON.parse(localStorage.getItem(k))}catch{return null}},guarda=()=>{try{localStorage.setItem('cartas-'+q,JSON.stringify({L,m}))}catch{}};
+// México: deja el número como 52 + 10 dígitos, aunque venga con +52 1, 044 o 045.
+function numero(t){t=t.replace(/\D/g,'');if(/^(52|521|044|045|01)\d{10}$/.test(t)||t.length===10)return'52'+t.slice(-10);return t}
+// "Lic. ana pérez" -> "Ana"
+function pila(t){t=t.replace(/[^\p{L}\p{M}'’. -]/gu,' ').trim().replace(/^((dra?|lic|ing|mtr[ao]|profa?|sra?|srta|pac|paciente)\b\.?\s*)+/i,'');const w=t.split(/\s+/)[0]||'';return w.charAt(0).toUpperCase()+(w===w.toUpperCase()?w.slice(1).toLowerCase():w.slice(1))}
+const bonito=t=>t.replace(/^52(\d{3})(\d{3})(\d{4})$/,'$1 $2 $3');
+const texto=n=>(m||M[q]).replaceAll('{nombre}',()=>n).replaceAll('{enlace}',()=>base+q+'/#'+encodeURIComponent(n.trim().replace(/\s+/g,'-')));
+const wa=(n,t)=>'https://wa.me/'+t+'?text='+encodeURIComponent(texto(n));
+function ve(p){for(const i of[0,1,2,3])$('p'+i).hidden=i!==p;scrollTo(0,0)}
+function soy(x){q=x;document.body.dataset.q=x;const d=lee('cartas-'+x)||{};L=d.L||[];m=d.m||'';saltos.clear();
+  $('cara').src=x+'/cara.webp';$('hola').textContent='Hola, '+(x==='ale'?'Ale':'Ross')+'. ¿A quién le mandas tu carta?';
+  $('ver').href=base+x+'/';$('msj').value=m||M[x];$('aviso').textContent='';ve(1);pinta()}
+function pinta(){
+  const f=L.filter(p=>!p.e).length;$('hay').hidden=!L.length;$('hay').style.display=L.length?'grid':'none';
+  $('cuantos').textContent=L.length===1?'1 paciente':L.length+' pacientes';
+  $('ir').textContent=f?(f<L.length?'Seguir enviando ('+f+')':'Empezar a enviar'):'Ya están todas enviadas';$('ir').disabled=!f;$('ir').style.opacity=f?1:.6;
+  $('prueba').href=wa(q==='ale'?'Ale':'Ross','');
+  $('lista').textContent='';L.forEach((p,i)=>{const li=document.createElement('li'),n=document.createElement('input'),s=document.createElement('small'),x=document.createElement('button');
+    n.value=p.n;n.maxLength=32;n.setAttribute('aria-label','Nombre');n.onchange=()=>{p.n=n.value.trim()||p.n;n.value=p.n;guarda()};
+    s.textContent=(p.t?bonito(p.t):'Eliges el chat al enviar')+(p.e?' · Enviada':'');x.textContent='×';x.setAttribute('aria-label','Quitar a '+p.n);x.onclick=()=>{L.splice(i,1);guarda();pinta()};
+    li.append(n,x,s);$('lista').append(li)})}
+function suma(gente){let k=0,sin=0,rep=0;
+  for(const [n,t] of gente){const nom=pila(n||''),tel=numero(t||'');if(!nom||tel.length<10){sin++;continue}if(L.some(p=>p.t===tel)){rep++;continue}L.push({n:nom,t:tel});k++}
+  $('aviso').textContent=(k===1?'Se agregó 1 paciente.':'Se agregaron '+k+' pacientes.')+(rep?' '+rep+' ya estaban.':'')+(sin?' '+sin+' no tenían nombre o teléfono.':'')+(k?' Revisa que los nombres estén bien.':'');guarda();pinta()}
+function vcf(t){
+  t=t.replace(/=\r?\n/g,'=').replace(/\r?\n[ \t]/g,'');
+  return t.split(/BEGIN:VCARD/i).slice(1).map(c=>{let fn='',n='',tel='',cel='';
+    for(const l of c.split(/\r?\n/)){const i=l.indexOf(':');if(i<0)continue;const k=l.slice(0,i).toUpperCase().replace(/^ITEM\d+\./,'');let v=l.slice(i+1);
+      if(k.includes('QUOTED-PRINTABLE'))try{v=decodeURIComponent(v.replace(/==/g,'=').replace(/%/g,'%25').replace(/=([0-9A-F]{2})/gi,'%$1'))}catch{}
+      const q=k.split(';')[0];if(q==='FN')fn=v;else if(q==='N')n=v.split(';').slice(0,2).reverse().join(' ');else if(q==='TEL'){tel||=v;if(/CELL|MOBILE/.test(k))cel||=v}}
+    return[fn.trim()||n,cel||tel]})}
+function csv(t){
+  const sep=(t.split('\n')[0].match(/;/g)||[]).length>(t.split('\n')[0].match(/,/g)||[]).length?';':',',f=[[]];let v='',q=false;
+  for(let i=0;i<t.length;i++){const c=t[i];if(q){if(c==='"'){if(t[i+1]==='"'){v+=c;i++}else q=false}else v+=c}
+    else if(c==='"')q=true;else if(c===sep){f.at(-1).push(v);v=''}else if(c==='\n'){f.at(-1).push(v);v='';f.push([])}else if(c!=='\r')v+=c}
+  f.at(-1).push(v);
+  const h=f[0].map(x=>x.trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,''));
+  let a=h.findIndex(x=>/^(first name|given name|nombre|nombres|name|paciente|nombre completo)$/.test(x)),b=h.findIndex(x=>/(phone|tel|cel|movil|whats).*(value|valor)$/.test(x));
+  if(b<0)b=h.findIndex(x=>/phone|telefono|^tel|cel|movil|whats/.test(x));
+  const con=a>=0&&b>=0;if(!con){a=0;b=1}
+  return f.slice(con?1:0).filter(x=>x.join('').trim()).map(x=>[x[a],(x[b]||'').split(':::')[0]])}
+function sigue(){
+  act=L.findIndex(p=>!p.e&&!saltos.has(p));
+  if(act<0)return acaba();
+  const p=L[act],h=L.filter(x=>x.e).length;ve(2);
+  $('av').style.width=100*h/L.length+'%';$('van').textContent='Enviadas: '+h+' de '+L.length;
+  $('para').textContent='Carta para '+p.n;$('globo').textContent=texto(p.n);$('abre').href=wa(p.n,p.t);$('abre').textContent=p.t?'Abrir su WhatsApp':'Abrir WhatsApp y elegir su chat';$('abre').classList.remove('s');
+  $('listo').hidden=true;$('listo').style.display='none';$('para').focus({preventScroll:true})}
+function acaba(){const f=L.filter(p=>!p.e).length;ve(3);$('fin').textContent=f?'Vas muy bien':'¡Listo! Enviaste todas';
+  $('fint').textContent=f?(f===1?'Te falta 1 carta que saltaste.':'Te faltan '+f+' cartas que saltaste.'):(L.length===1?'1 paciente ya tiene su carta.':L.length+' pacientes ya tienen su carta.');
+  $('faltan').hidden=!f;$('faltan').textContent='Enviar las que faltan';$('fin').focus({preventScroll:true})}
+document.querySelectorAll('[data-soy]').forEach(b=>b.onclick=()=>{location.hash=b.dataset.soy});
+$('uno').onsubmit=e=>{e.preventDefault();const n=$('nom').value.trim(),t=numero($('tel').value);
+  if(!n){$('aviso').textContent='Escribe el nombre del paciente.';$('nom').focus();return}
+  if(t&&t.length<11){$('aviso').textContent='Al número le faltan dígitos. Deben ser 10.';$('tel').focus();return}
+  if(t&&L.some(p=>p.t===t)){$('aviso').textContent='Ese número ya está en tu lista.';return}
+  L.push({n:n.replace(/(^|\s)\p{Ll}/gu,c=>c.toUpperCase()),t});$('nom').value=$('tel').value='';$('aviso').textContent=n+' ya está en tu lista.';guarda();pinta();$('nom').focus()};
+$('ir').onclick=()=>{saltos.clear();sigue()};$('faltan').onclick=()=>{saltos.clear();sigue()};
+$('abre').onclick=()=>setTimeout(()=>{$('listo').hidden=false;$('listo').style.display='grid';$('abre').textContent='Abrir otra vez';$('abre').classList.add('s')},400);
+$('si').onclick=()=>{L[act].e=1;guarda();sigue()};$('salta').onclick=()=>{saltos.add(L[act]);sigue()};
+$('atras').onclick=$('mas').onclick=()=>{ve(1);pinta()};$('cambia').onclick=()=>{location.hash='inicio'};
+let seguro=0;$('borra').onclick=()=>{if(!seguro){seguro=1;$('borra').textContent='Toca otra vez para borrarla';return}seguro=0;$('borra').textContent='Borrar la lista de este teléfono';L=[];guarda();ve(1);pinta()};
+$('edita').onclick=()=>{const v=$('ed').hidden;$('ed').hidden=!v;$('edita').setAttribute('aria-expanded',v)};
+$('msj').oninput=()=>{m=$('msj').value===M[q]?'':$('msj').value;guarda();pinta()};$('orig').onclick=()=>{m='';$('msj').value=M[q];guarda();pinta()};
+$('sube').onclick=()=>$('arch').click();
+$('arch').onchange=async e=>{const g=[];for(const f of e.target.files){const b=await f.arrayBuffer();let t;try{t=new TextDecoder('utf-8',{fatal:true}).decode(b)}catch{t=new TextDecoder('windows-1252').decode(b)}g.push(...(/BEGIN:VCARD/i.test(t)?vcf(t):csv(t)))}e.target.value='';suma(g)};
+if(navigator.contacts?.select&&self===top){$('cont').hidden=false;$('cont').onclick=async()=>{try{const c=await navigator.contacts.select(['name','tel'],{multiple:true});if(c.length)suma(c.map(c=>[c.name?.[0],c.tel?.[0]]))}catch{$('aviso').textContent='No se pudieron abrir los contactos. Agrégalos aquí abajo.'}}}
+function ruta(){const h=location.hash.slice(1);if(M[h])soy(h);else{delete document.body.dataset.q;ve(0)}}
+addEventListener('hashchange',ruta);ruta();
+}
+</script></main></body></html>

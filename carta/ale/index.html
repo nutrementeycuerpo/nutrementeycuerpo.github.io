@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Una carta de Ale para ti</title>
+<meta name="description" content="Antes de que acabe el año, tu nutriólogo te escribió unas líneas.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0b442c">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_MX">
+<meta property="og:title" content="Una carta de Ale para ti">
+<meta property="og:description" content="Antes de que acabe el año, tu nutriólogo te escribió unas líneas.">
+<meta property="og:image" content="https://nutrementeycuerpo.github.io/carta/ale/vista.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Caveat:wght@600;700&family=Quicksand:wght@700&display=swap">
+<link rel="stylesheet" href="../carta.css">
+<script>document.documentElement.classList.add('js')</script>
+<style>
+:root{--noche:#0b442c;--portada:#0b442c;--tinta:#0d2b1d;--acento:#ffb03a;--sobre-acento:#2b1800;--titulo:700 40px "Quicksand",system-ui,sans-serif;--papel:#fff;--tinta-sobre:#0b442c;--raya1:#e8573f;--raya2:#17794f}
+#hola{background:#17794f}
+#hola svg{position:absolute;inset:auto 0 0;width:100%;height:auto;min-height:26%;max-height:40%}
+#hola .t{position:relative;display:grid;gap:22px;justify-items:center;margin-bottom:22vh}
+#nota{background:#e8f4ec}
+#nota .t{display:grid;gap:30px;justify-items:center}
+#nota h2{max-width:15ch}
+#ponche{background:#f7a531;color:#2b1800;gap:16px;padding-block:56px 76px}
+#olla{width:min(400px,84vw);height:auto;overflow:visible}
+#olla .f{opacity:0;translate:0 -190px;transition:translate .7s cubic-bezier(.5,0,.8,.6),opacity .15s}
+#olla .f.va{opacity:1;translate:0 0}
+.vapor{opacity:.25;transition:opacity 1s}.lista .vapor{opacity:.95}
+.vapor path{animation:vap 4s ease-in-out infinite alternate}
+@keyframes vap{to{transform:translate(9px,-12px)}}
+#dice{min-height:3.2em;display:grid;place-items:center;font-weight:700;font-size:21px;line-height:1.35}
+.ing{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;max-width:560px}
+.ing button{width:92px;min-height:100px;padding:8px 2px;border:0;border-radius:18px;background:#fff;color:#2b1800;font-size:15px;font-weight:700;transition:scale .2s}
+.ing button:active{scale:.94}.ing button[aria-pressed=true]{background:#ffd999}
+.ing svg{display:block;width:52px;height:52px;margin:0 auto 4px}
+#cena{background:#b3362b;color:#fff}
+#deseos{background:#e8f4ec}
+#deseos ul{list-style:none;display:grid;gap:26px;max-width:720px}
+#deseos li{font:700 clamp(23px,4.6vw,34px)/1.22 Quicksand,sans-serif;color:#17794f;text-wrap:balance}
+#fin{background:#17794f;padding-bottom:0;justify-content:flex-end;gap:18px}
+#fin img{width:min(560px,96vw);height:auto;display:block;margin-top:8px}
+#anio{background:#f9c3b8;color:#5a1710}
+#anio ol{list-style:none;margin:0;padding:0;display:grid;gap:34px;width:min(620px,100%);text-align:left}
+#anio li{display:grid;grid-template-columns:104px 1fr;gap:20px;align-items:center}
+#anio li:nth-child(even){grid-template-columns:1fr 104px;text-align:right}#anio li:nth-child(even) svg{order:1}#anio li:nth-child(even) p{justify-self:end}
+#anio svg{width:104px;height:104px;display:block}#anio b{display:block;font:700 25px/1.2 Quicksand,sans-serif}
+@media(min-width:700px){#anio li,#anio li:nth-child(even){column-gap:36px}#anio li{grid-template-columns:150px 1fr}#anio li:nth-child(even){grid-template-columns:1fr 150px}#anio svg{width:150px;height:150px}}
+#aprendi{background:#0b442c}
+#frases{background:#ffd166;color:#2b1800}
+.cartas{display:grid;gap:12px;width:min(620px,100%)}
+.cartas button{min-height:96px;padding:16px 22px;border:0;border-radius:18px;background:#fff;color:#2b1800;font:700 clamp(20px,4.6vw,26px)/1.25 Quicksand,sans-serif;text-wrap:balance}
+.cartas s{text-decoration:none;background:linear-gradient(#b3362b 0 0) 0 55%/0 3px no-repeat;transition:background-size .5s}
+.cartas .ya{background:#17794f;color:#fff}.cartas .ya s{display:none}.cartas button:not(.ya) i{display:none}.cartas i{font-style:normal}
+#enero{background:#f7a531;color:#2b1800}
+#enero div{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;max-width:640px}
+#enero div button{min-height:56px;padding:12px 24px;border:0;border-radius:99px;background:#fff;color:#2b1800;font-weight:700}
+#enero div [aria-pressed=true]{background:#17794f;color:#fff}
+#dicho{min-height:3.2em;font-weight:700}
+</style>
+</head>
+<body>
+<div id="sobre">
+  <button class="papel" data-abrir="musica" aria-label="Abrir la carta con música">
+    <svg class="timbre" viewBox="0 0 80 96" aria-hidden="true"><path d="M0 0h80v96H0z" fill="#fff"/><path d="M1 1h78v94H1z" fill="none" stroke="#e8573f" stroke-width="3" stroke-dasharray="1 6" stroke-linecap="round"/><path d="M8 8h64v80H8z" fill="#ffb03a"/><circle cx="40" cy="50" r="22" fill="#5da04a"/><circle cx="40" cy="50" r="18" fill="#fbd8d6"/><circle cx="40" cy="50" r="11" fill="#ee7089"/><g fill="#fff3d6"><circle cx="36" cy="46" r="1.7"/><circle cx="44" cy="46" r="1.7"/><circle cx="40" cy="51" r="1.7"/><circle cx="35" cy="54" r="1.7"/><circle cx="45" cy="54" r="1.7"/></g><path d="M40 28q5-12 17-10-3 11-17 10" fill="#17794f"/></svg>
+    <span class="dest">Para<b data-con="{n}">ti</b></span>
+  </button>
+  <p>Te escribió Ale, tu nutriólogo.</p>
+  <div class="acciones"><button class="boton" data-abrir="musica">Abrir con música</button><button class="liso" data-abrir="silencio">Abrir sin música</button></div>
+</div>
+<main>
+<section id="hola" class="oscuro">
+  <div class="t ver"><h1 tabindex="-1" data-con="{n}, siéntate un momento.">Siéntate un momento.</h1><p>Quiero contarte algo que no sale en la báscula.</p></div>
+  <svg viewBox="0 0 1200 330" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <path d="M0 150h1200v180H0z" fill="#e8573f"/><path d="M0 150h1200v22H0z" fill="#fff"/><path d="M0 172l30 34 30-34 30 34 30-34 30 34 30-34 30 34 30-34 30 34 30-34 30 34 30-34 30 34 30-34 30 34 30-34 30 34 30-34 30 34 30-34 30 34 30-34 30 34 30-34 30 34 30-34 30 34 30-34 30 34 30-34 30 34 30-34 30 34 30-34 30 34 30-34 30 34 30-34 30 34 30-34z" fill="#fff"/>
+    <g><path d="M520 60h120v70q0 30-30 30h-60q-30 0-30-30z" fill="#a4502b"/><path d="M640 78q38 0 38 28t-42 28" fill="none" stroke="#a4502b" stroke-width="13"/><ellipse cx="580" cy="60" rx="60" ry="13" fill="#7a3518"/><ellipse cx="580" cy="62" rx="50" ry="9" fill="#d9782d"/><path d="M523 96h114" stroke="#ffd999" stroke-width="5" stroke-dasharray="3 11" stroke-linecap="round"/><path d="M560 36q-12-14 0-26M598 36q-12-14 0-30" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".7"/></g>
+    <g><circle cx="430" cy="124" r="34" fill="#ff9d2e"/><circle cx="376" cy="134" r="27" fill="#f58a1f"/><path d="M430 92q4-16 20-16-2 14-20 16" fill="#9fdc7f"/></g>
+    <g><circle cx="742" cy="124" r="33" fill="#d63a3a"/><path d="M742 98q-2-14 6-22" stroke="#5b2a14" stroke-width="5" fill="none"/><path d="M746 88q14-14 28-4-12 12-28 4" fill="#9fdc7f"/><circle cx="800" cy="136" r="24" fill="#a9cf5a"/></g>
+  </svg>
+</section>
+<section id="nota"><div class="t ver">
+  <h2>En consulta anotamos números.</h2>
+  <p>Pero yo también me fijo en otras cosas: en quien regresa después de una semana que no salió, en quien pregunta en lugar de rendirse, en quien hace lo que puede con el tiempo que tiene.</p>
+  <p>Eso no lo mide ningún aparato. Y es lo que sostiene todo lo demás.</p>
+  <p><b>Gracias por dejarme ser parte de ese esfuerzo.</b></p>
+</div></section>
+<section id="anio">
+  <h2>Tu año también tuvo sabor</h2>
+  <ol>
+  <li class="ver"><svg viewBox="0 0 100 100" aria-hidden="true"><ellipse cx="50" cy="54" rx="42" ry="33" fill="#c97a35"/><ellipse cx="50" cy="50" rx="42" ry="32" fill="#e7a65a"/><ellipse cx="50" cy="50" rx="16" ry="11" fill="#f9c3b8"/><g stroke-width="7" stroke-linecap="round"><path d="M20 38l9 6M80 38l-9 6" stroke="#d63a3a"/><path d="M50 21v10M50 69v9" stroke="#5da04a"/><path d="M20 62l9-5M80 62l-9-5" stroke="#fff"/></g></svg><p><b>Enero, rosca</b>Quizá llegaste con ganas, quizá con dudas. Las dos sirven para empezar.</p></li>
+  <li class="ver"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M52 16c30 0 40 26 30 46S46 92 28 82 10 50 22 36s16-20 30-20z" fill="#ffb03a"/><path d="M52 16c30 0 40 26 30 46-4 8-11 14-19 17 9-20 6-45-11-63z" fill="#e8573f"/><path d="M52 17q0-8 5-11" stroke="#5b2a14" stroke-width="4" fill="none"/><path d="M56 12q14-12 28-3-12 12-28 3" fill="#4d9a3f"/></svg><p><b>Mayo, mango</b>Llegaron el calor, las prisas y los días de comer donde se podía.</p></li>
+  <li class="ver"><svg viewBox="0 0 100 100" aria-hidden="true"><ellipse cx="50" cy="66" rx="46" ry="22" fill="#fff"/><ellipse cx="50" cy="64" rx="36" ry="15" fill="#e8f4ec"/><path d="M14 56q10-30 44-26 26 3 30 22-8 22-42 22-28 0-32-18z" fill="#2f7a3a"/><path d="M26 44q14-14 34-11 20 3 22 17-6 18-32 17-26-2-24-23z" fill="#fffaf0"/><g fill="#d6203f"><circle cx="40" cy="46" r="3.4"/><circle cx="52" cy="41" r="3.4"/><circle cx="64" cy="47" r="3.4"/><circle cx="48" cy="56" r="3.4"/><circle cx="60" cy="58" r="3.4"/></g><path d="M86 50q8-4 8-14" stroke="#2f7a3a" stroke-width="5" fill="none" stroke-linecap="round"/></svg><p><b>Agosto, chiles en nogada</b>En Puebla es temporada. Un buen plan también les hace lugar.</p></li>
+  <li class="ver"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M8 70q0-46 42-46t42 46q0 12-42 12T8 70z" fill="#d18a3f"/><g stroke="#e9b26c" stroke-width="10" stroke-linecap="round"><path d="M50 34L22 66M50 34l28 32M50 34v40"/></g><circle cx="50" cy="27" r="10" fill="#e9b26c"/><g fill="#fff"><circle cx="34" cy="42" r="1.8"/><circle cx="66" cy="42" r="1.8"/><circle cx="38" cy="62" r="1.8"/><circle cx="62" cy="62" r="1.8"/><circle cx="20" cy="70" r="1.8"/><circle cx="80" cy="70" r="1.8"/><circle cx="50" cy="50" r="1.8"/></g></svg><p><b>Noviembre, pan de muerto</b>Con chocolate, con quienes están y con quienes se extrañan.</p></li>
+  <li class="ver"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 6l12 26 28-4-17 23 17 23-28-4-12 26-12-26-28 4 17-23-17-23 28 4z" fill="#d63a3a"/><path d="M50 26l7 16 17-1-11 11 11 12-17-2-7 16-7-16-17 2 11-12-11-11 17 1z" fill="#f0645a"/><g fill="#ffd166"><circle cx="50" cy="46" r="4"/><circle cx="44" cy="54" r="4"/><circle cx="56" cy="54" r="4"/></g></svg><p><b>Diciembre, posadas</b>Y llegaste hasta aquí, con todo lo que pasó en medio.</p></li>
+  </ol>
+</section>
+<section id="ponche">
+  <h2>Hagamos un ponche</h2>
+  <p>Échale lo bueno de tu año. Toca cada ingrediente.</p>
+  <svg id="olla" viewBox="0 0 400 270" role="img" aria-label="Olla de barro con ponche">
+    <g class="vapor" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round"><path d="M140 56q-18-20 0-42"/><path d="M200 48q-18-22 0-46"/><path d="M260 56q-18-20 0-42"/></g>
+    <path d="M52 128q-34 0-34 30t40 30M348 128q34 0 34 30t-40 30" fill="none" stroke="#7a3518" stroke-width="16"/>
+    <path d="M44 92h312q14 168-104 172H148Q30 260 44 92z" fill="#a4502b"/>
+    <path d="M50 158q150 34 300 0" fill="none" stroke="#ffd999" stroke-width="7" stroke-dasharray="2 17" stroke-linecap="round"/><path d="M58 190q142 34 284 0" fill="none" stroke="#fff" stroke-width="5" opacity=".75"/>
+    <ellipse cx="200" cy="92" rx="160" ry="38" fill="#7a3518"/><ellipse cx="200" cy="96" rx="143" ry="29" fill="#c9601c"/>
+    <g id="dentro"></g>
+  </svg>
+  <p id="dice" aria-live="polite">¿Con cuál empiezas?</p>
+  <div class="ing" id="ing"></div>
+</section>
+<section id="aprendi" class="oscuro"><div class="ver" style="display:grid;gap:28px;justify-items:center">
+  <h2>Yo también aprendo en cada consulta</h2>
+  <p>Aprendo que detrás de un plan hay turnos largos, hijos, antojos, cansancio y domingos en casa de la abuela.</p>
+  <p>Por eso, cuando algo no sale, mi primera pregunta no es qué hiciste mal. Es qué le falta al plan para que te quede.</p>
+  <p><b>Tú no tienes que caber en un plan. El plan tiene que caber contigo.</b></p>
+</div></section>
+<section id="cena"><div class="ver" style="display:grid;gap:26px;justify-items:center">
+  <h2>¿Y la cena de fin de año?</h2>
+  <p>Disfrútala. Con tu gente, con lo que más te gusta y sin culpa.</p>
+  <p>Una noche no borra meses de trabajo, y no tienes que compensarla al día siguiente.</p>
+  <p>Solo si llevas alguna indicación por tu salud, síguela también en estos días.</p>
+</div></section>
+<section id="frases">
+  <h2>Frases que se pueden quedar en 2026</h2><p>Tócalas para cambiarlas.</p>
+  <div class="cartas" aria-live="polite"><button><s>«El lunes empiezo»</s><i>Empiezo en la siguiente comida.</i></button><button><s>«Ya la regué, ya qué»</s><i>Fue una comida. Sigue la que viene.</i></button><button><s>«Me lo tengo que ganar»</s><i>Comer no es un premio.</i></button><button><s>«No tengo fuerza de voluntad»</s><i>Me falta un plan que me quede.</i></button></div>
+</section>
+<section id="deseos"><h2 data-con="Para tu 2027, {n}:">Para tu 2027:</h2>
+  <ul class="ver"><li>Comida que te guste y te caiga bien.</li><li>Un plan que quepa en tu vida, y no al revés.</li><li>Fuerza para lo que te emociona.</li><li>Paciencia, porque el cuerpo lleva su propio ritmo.</li></ul>
+</section>
+<section id="enero">
+  <h2>Para enero, elige una sola cosa</h2><p>Una. Las demás pueden esperar.</p>
+  <div><button aria-pressed="false">Desayunar con calma</button><button aria-pressed="false">Dormir un poco antes</button><button aria-pressed="false">Comer sin el celular</button><button aria-pressed="false">Cocinar un día a la semana</button><button aria-pressed="false">Salir a caminar</button></div>
+  <p id="dicho" aria-live="polite"></p>
+</section>
+<section id="fin" class="oscuro">
+  <h2 data-con="Feliz año, {n}.">Feliz año.</h2>
+  <p>En enero seguimos, desde donde estés. No hay que empezar de cero.</p>
+  <p class="firma">Ale</p>
+  <p class="cargo">L.N. Alejandro Morales, tu nutriólogo</p>
+  <a class="boton" href="https://wa.me/5212215755446?text=Hola%20Ale%2C%20ya%20le%C3%AD%20tu%20carta.%20%C2%A1Feliz%20a%C3%B1o%21" target="_blank" rel="noopener">Contestarle a Ale</a>
+  <img src="ale.webp" width="721" height="560" alt="Alejandro Morales sonriendo, con réplicas de músculo y grasa en las manos" loading="lazy">
+</section>
+<footer><img src="../logo.webp" width="300" height="220" alt="Nutre Mente &amp; Cuerpo"><p>Puebla · WhatsApp 221 575 5446</p></footer>
+</main>
+<button id="musica" aria-label="Música" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4.5 20 2v14.2a3.3 3.3 0 1 1-2-3V6.8L11 8.4v10.3a3.3 3.3 0 1 1-2-3z"/><line x1="3" y1="3" x2="21" y2="21" stroke="#c02626" stroke-width="2.6" stroke-linecap="round"/></svg></button>
+<script>
+window.CARTA={musica:{pulso:.3,patron:[0,2,3,2,4,2],acordes:[[55,59,62],[52,55,59],[60,64,67],[50,54,57]]}};
+{
+const I=[
+ ['Tejocote','Las veces que volviste a empezar.',[125,100],'<circle r="15" fill="#f39a1e"/><circle cx="-5" cy="-5" r="4" fill="#ffc766"/><path d="M-4-14l4 5 4-5" stroke="#6b3a12" stroke-width="3" fill="none"/>'],
+ ['Guayaba','Un hábito que ya se quedó contigo.',[172,90],'<circle r="18" fill="#8fbf4d"/><circle r="15" fill="#fbd8d6"/><circle r="9" fill="#ee7089"/><g fill="#fff3d6"><circle cx="-3" cy="-3" r="1.6"/><circle cx="4" cy="-2" r="1.6"/><circle cy="4" r="1.6"/></g>'],
+ ['Caña','Los días sin ganas en los que lo intentaste.',[218,106],'<g transform="rotate(-28)"><rect x="-23" y="-8" width="46" height="16" rx="5" fill="#d8d977"/><path d="M-8-8v16M9-8v16" stroke="#8b8f36" stroke-width="3"/><ellipse cx="22" rx="4" ry="8" fill="#fbf6cf"/></g>'],
+ ['Manzana','Lo que aprendiste de tu cuerpo.',[262,92],'<path d="M0-11c8-9 20-3 18 9S7 18 0 15c-7 3-16-5-18-17S-8-20 0-11z" fill="#d63a3a"/><path d="M0-11q0-7 4-11" stroke="#5b2a14" stroke-width="3" fill="none"/><path d="M3-16q7-8 14-3-6 7-14 3" fill="#4d9a3f"/>'],
+ ['Canela','Quien caminó a tu lado.',[300,102],'<g transform="rotate(32)"><rect x="-24" y="-8" width="48" height="8" rx="4" fill="#8a4a20"/><rect x="-24" y="0" width="48" height="8" rx="4" fill="#a9622f"/></g>']];
+const $=i=>document.getElementById(i),va=new Set();
+$('dentro').innerHTML=I.map(([, ,p,d])=>`<g transform="translate(${p})"><g class="f">${d}</g></g>`).join('');
+$('ing').innerHTML=I.map(([n,,,d])=>`<button aria-pressed="false"><svg viewBox="-27 -27 54 54" aria-hidden="true">${d}</svg>${n}</button>`).join('');
+const F=document.querySelectorAll('.f');
+[...$('ing').children].forEach((b,i)=>b.onclick=()=>{
+  va.add(i);F[i].classList.add('va');b.setAttribute('aria-pressed','true');$('dice').textContent=I[i][1];
+  if(va.size===I.length&&!$('ponche').classList.contains('lista')){$('ponche').classList.add('lista');setTimeout(()=>$('dice').textContent='Listo. Mira todo lo que cabe en un año.',2600)}
+});
+}
+</script>
+<script>{
+document.querySelectorAll('.cartas button').forEach(b=>b.onclick=()=>b.classList.toggle('ya'));
+const op=document.querySelectorAll('#enero div button'),wa=document.querySelector('#fin .boton'),url=wa.href;
+op.forEach(b=>b.onclick=()=>{op.forEach(o=>o.setAttribute('aria-pressed',o===b));
+  document.getElementById('dicho').textContent='Con eso basta para empezar. Si contestas la carta, ya va en tu mensaje.';
+  wa.href=url+encodeURIComponent(' En enero quiero empezar por esto: '+b.textContent.toLowerCase()+'.')});
+}</script>
+<script src="../carta.js"></script>
+</body></html>
