@@ -166,7 +166,7 @@ h1{font-size:clamp(46px,min(14vw,9svh),104px)}h2{font-size:clamp(36px,min(10.4vw
 </main>
 <button id="musica" aria-label="Música" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4.5 20 2v14.2a3.3 3.3 0 1 1-2-3V6.8L11 8.4v10.3a3.3 3.3 0 1 1-2-3z"/><line x1="3" y1="3" x2="21" y2="21" stroke="#c02626" stroke-width="2.6" stroke-linecap="round"/></svg></button>
 <script>
-window.CARTA={colores:['#ff86b8','#ffd54a','#fff','#d6488a','#ffb7a0'],petalo:'70% 10% 70% 40%',musica:{pulso:.46,patron:[0,2,4,null,3,2,1,null],acordes:[[50,57,62,66],[47,54,59,62],[55,59,62,66],[45,52,57,61]]}};
+window.CARTA={colores:['#ff86b8','#ffd54a','#fff','#d6488a','#ffb7a0'],petalo:'70% 10% 70% 40%'};
 {
 // El hilo enredado se va volviendo un corazón mientras se mantiene presionado.
 const N=420,b=document.getElementById('madeja'),p=b.querySelector('path'),ht=document.getElementById('ht'),sub=document.getElementById('sub'),caja=document.getElementById('hilo');
@@ -204,5 +204,5 @@ $('fs').onsubmit=e=>{e.preventDefault();const v=$('peso').value.trim();if(!v)ret
 const F=['Un límite también es cariño.','No todo lo que piensas es cierto.','Descansar no necesita justificación.','Pedir ayuda también es cuidarte.','Puedes ir despacio y seguir avanzando.','Háblate como le hablarías a alguien que quieres.','Lo que sientes tiene sentido.'];let k=-1;
 $('otra').onclick=()=>{k=(k+1)%F.length;const q=$('fr'),f=F[k];if(!q.animate||matchMedia('(prefers-reduced-motion:reduce)').matches){q.textContent=f;return}q.animate([{transform:'perspective(1000px) rotateY(0)'},{transform:'perspective(1000px) rotateY(90deg)'}],{duration:220,easing:'ease-in'}).onfinish=()=>{q.textContent=f;q.animate([{transform:'perspective(1000px) rotateY(-90deg)'},{transform:'none'}],{duration:450,easing:'cubic-bezier(.2,1.5,.4,1)'})};CARTA.fiesta($('otra'),12)};
 }</script>
-<script src="../carta.js?v=3"></script>
+<script src="../carta.js?v=4"></script>
 </body></html>

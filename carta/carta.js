@@ -102,49 +102,23 @@
     if (e.isIntersecting) { e.target.classList.add('ya'); mira.unobserve(e.target); }
   }), { threshold: .2 });
 
-  // Música: se toca con el navegador, no hay archivo ni derechos de terceros.
-  const T = window.CARTA.musica;
-  let ctx, salida, reloj, paso = 0, sig = 0, suena = false;
+  // Música: archivo propio (compuesto para estas cartas). Se usa <audio> y no Web Audio
+  // porque el iPhone calla Web Audio cuando está en modo silencio.
   const boton = document.getElementById('musica');
-  const hz = m => 440 * 2 ** ((m - 69) / 12);
-  function nota(m, t, dur, vol, tipo) {
-    const o = ctx.createOscillator(), g = ctx.createGain();
-    o.type = tipo; o.frequency.value = hz(m);
-    g.gain.setValueAtTime(0, t);
-    g.gain.linearRampToValueAtTime(vol, t + (tipo === 'sine' ? .5 : .012));
-    g.gain.exponentialRampToValueAtTime(.0001, t + dur);
-    o.connect(g).connect(salida); o.start(t); o.stop(t + dur + .05);
-  }
-  function agenda() {
-    while (sig < ctx.currentTime + .4) {
-      const n = T.patron.length, ac = T.acordes[Math.floor(paso / n) % T.acordes.length], i = paso % n;
-      if (i === 0) { nota(ac[0] - 12, sig, T.pulso * n * 1.1, .13, 'sine'); nota(ac[1], sig, T.pulso * n * 1.1, .05, 'sine'); }
-      const p = T.patron[i];
-      if (p !== null) nota(ac[p % ac.length] + 12 * (1 + Math.floor(p / ac.length)), sig, 1.9, .085, 'triangle');
-      sig += T.pulso; paso++;
-    }
-  }
+  const pista = new Audio(C.pista || 'musica.mp3');
+  pista.loop = true; pista.preload = 'auto';
+  let suena = false;
   function musica(si) {
     suena = si;
     boton.setAttribute('aria-pressed', si);
-    if (si && !ctx) {
-      const A = window.AudioContext || window.webkitAudioContext;
-      if (!A) return;
-      ctx = new A(); salida = ctx.createGain(); salida.gain.value = .8;
-      const eco = ctx.createDelay(1), vuelta = ctx.createGain(), filtro = ctx.createBiquadFilter();
-      eco.delayTime.value = T.pulso * 1.5; vuelta.gain.value = .32; filtro.type = 'lowpass'; filtro.frequency.value = 2400;
-      salida.connect(filtro).connect(ctx.destination); filtro.connect(eco).connect(vuelta).connect(eco); vuelta.connect(ctx.destination);
-    }
-    if (!ctx) return;
-    clearInterval(reloj);
-    if (si) { ctx.resume(); sig = ctx.currentTime + .1; reloj = setInterval(agenda, 120); }
-    else ctx.suspend();
+    if (!si) return pista.pause();
+    // play() debe llamarse directo desde el toque, o el iPhone lo rechaza.
+    pista.play()?.catch(() => { suena = false; boton.setAttribute('aria-pressed', false); });
   }
   boton.onclick = () => musica(!suena);
   document.addEventListener('visibilitychange', () => {
-    if (!ctx || !suena) return;
-    clearInterval(reloj);
-    if (document.hidden) ctx.suspend(); else { ctx.resume(); sig = ctx.currentTime + .1; reloj = setInterval(agenda, 120); }
+    if (!suena) return;
+    if (document.hidden) pista.pause(); else pista.play()?.catch(() => { suena = false; boton.setAttribute('aria-pressed', false); });
   });
 
   // Abrir el sobre

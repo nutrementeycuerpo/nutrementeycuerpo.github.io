@@ -180,7 +180,7 @@ html:not(.js) #mata .ta{stroke-dashoffset:0}html:not(.js) #mata .ho{transform:no
 </main>
 <button id="musica" aria-label="Música" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4.5 20 2v14.2a3.3 3.3 0 1 1-2-3V6.8L11 8.4v10.3a3.3 3.3 0 1 1-2-3z"/><line x1="3" y1="3" x2="21" y2="21" stroke="#c02626" stroke-width="2.6" stroke-linecap="round"/></svg></button>
 <script>
-window.CARTA={colores:['#ffb03a','#e8573f','#f78fa3','#9fdc7f','#ffd166'],petalo:'0 80% 0 80%',musica:{pulso:.3,patron:[0,2,3,2,4,2],acordes:[[55,59,62],[52,55,59],[60,64,67],[50,54,57]]}};
+window.CARTA={colores:['#ffb03a','#e8573f','#f78fa3','#9fdc7f','#ffd166'],petalo:'0 80% 0 80%'};
 {
 const I=[
  ['Tejocote','Las veces que volviste a empezar.',[125,100],'<circle r="15" fill="#f39a1e"/><circle cx="-5" cy="-5" r="4" fill="#ffc766"/><path d="M-4-14l4 5 4-5" stroke="#6b3a12" stroke-width="3" fill="none"/>'],
@@ -206,5 +206,5 @@ op.forEach(b=>b.onclick=()=>{op.forEach(o=>o.setAttribute('aria-pressed',o===b))
   document.getElementById('dicho').textContent='Con eso basta para empezar. Si contestas la carta, ya va en tu mensaje.';
   wa.href=url+encodeURIComponent(' En enero quiero empezar por esto: '+b.textContent.toLowerCase()+'.')});
 }</script>
-<script src="../carta.js?v=3"></script>
+<script src="../carta.js?v=4"></script>
 </body></html>
