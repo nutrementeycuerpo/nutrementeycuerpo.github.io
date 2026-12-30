@@ -164,7 +164,10 @@ $('arch').onchange=async e=>{const g=[];for(const f of e.target.files){const b=a
 $('cont').onclick=()=>{$('aviso4').textContent='';ve(4);$('gt').focus({preventScroll:true})};
 if(!/iPhone|iPad|Macintosh/.test(navigator.userAgent)){$('gi').textContent='Este navegador no deja abrir tus contactos. En Android, abre esta página en Chrome. En otro equipo, exporta tus contactos a un archivo .vcf o .csv.';document.querySelector('.pasos').hidden=true}
 if(navigator.contacts?.select&&self===top){$('cont').onclick=async()=>{try{const c=await navigator.contacts.select(['name','tel'],{multiple:true});if(c.length)suma(c.map(c=>[c.name?.[0],c.tel?.[0]]))}catch{$('aviso').textContent='No se pudieron abrir los contactos. Agrégalos aquí abajo.'}}}
-function ruta(){const h=location.hash.slice(1);if(M[h])soy(h);else{delete document.body.dataset.q;ve(0)}}
+function ruta(){const h=location.hash.slice(1);
+  // Ross tiene su propia página.
+  if(h==='ross'){location.replace('https://psicoross.github.io/enviar.html');return}
+  if(M[h])soy(h);else{delete document.body.dataset.q;ve(0)}}
 addEventListener('hashchange',ruta);ruta();
 }
 </script></main></body></html>
