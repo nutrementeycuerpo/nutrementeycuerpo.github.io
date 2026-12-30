@@ -24,24 +24,43 @@ li input{min-height:44px;padding:6px 10px;border-color:transparent;background:va
 .globo{padding:14px 16px;border-radius:4px 18px 18px;background:#fff;white-space:pre-line;overflow-wrap:anywhere;font-size:16px}
 .wa:not(.s){background:#0b7a44}
 details{border-radius:16px;background:#fff}summary{min-height:52px;padding:13px 18px;font-weight:700;color:var(--c);cursor:pointer}details>div{display:grid;gap:4px;padding:0 14px 14px}details .caja{padding:8px 0}
+.pasos{margin:0;padding:18px 18px 18px 42px;border-radius:20px;background:#fff;display:grid;gap:12px}.pasos li{display:list-item;padding:0;background:none;border-radius:0}.pasos li::marker{font-weight:700;color:var(--c)}
+#todos li{display:block;padding:0}#todos label{display:grid;grid-template-columns:30px 1fr;gap:0 12px;align-items:center;min-height:60px;padding:8px 14px;cursor:pointer}#todos input{width:26px;min-height:26px;height:26px;margin:0;accent-color:var(--c)}#todos span{font-weight:700;overflow-wrap:anywhere}#todos small{display:block;padding:0}
+.pie{position:sticky;bottom:0;padding:12px 0 calc(8px + env(safe-area-inset-bottom));background:var(--f);display:grid;gap:4px}
 :focus-visible{outline:3px solid #f08a24;outline-offset:2px}
 </style></head><body><main>
 <section id="p0" hidden><h1>¿Quién eres?</h1><div class="dos"><button data-soy="ale"><img src="ale/cara.webp" alt="">Ale</button><button data-soy="ross"><img src="ross/cara.webp" alt="">Ross</button></div></section>
 
 <section id="p1" hidden>
   <div class="yo"><img id="cara" alt=""><h1 id="hola"></h1></div>
-  <button class="g" id="cont" hidden>Elegir de mis contactos</button>
-  <form id="uno" autocomplete="off"><label>Nombre del paciente<input id="nom" maxlength="32" autocapitalize="words" enterkeyhint="next"></label><label>WhatsApp <small>Si lo dejas vacío, eliges el chat al enviar.</small><input id="tel" type="tel" inputmode="tel" placeholder="221 123 4567"></label><button class="g s">Agregar</button></form>
+  <button class="g" id="cont">Elegir de mis contactos</button>
+  <form id="uno" autocomplete="off"><label>Nombre del paciente<input id="nom" maxlength="32" autocapitalize="words" enterkeyhint="next"></label><label>WhatsApp <small>Puedes dejarlo vacío: eliges el chat al enviar.</small><input id="tel" type="tel" inputmode="tel" placeholder="221 123 4567"></label><button class="g s">Agregar</button></form>
   <p id="aviso" role="status"></p>
   <div id="hay" style="display:grid;gap:14px"><h2 id="cuantos" style="margin:0;font:700 22px Quicksand,sans-serif"></h2><ul id="lista"></ul><button class="g" id="ir"></button></div>
   <a class="t" id="ver" target="_blank" rel="noopener">Ver mi carta</a>
   <a class="t" id="prueba" target="_blank" rel="noopener">Mandarme una de prueba</a>
   <details><summary>Más opciones</summary><div>
-  <button class="t" id="sube">Subir archivo de contactos</button><input type="file" id="arch" accept=".vcf,.csv,.txt,text/vcard,text/x-vcard,text/csv" multiple hidden>
+  <button class="t" id="sube">Subir archivo de contactos</button><input type="file" id="arch" multiple hidden>
   <button class="t" id="edita" aria-expanded="false">Cambiar el mensaje</button>
   <div class="caja" id="ed" hidden><label>Mensaje<textarea id="msj" rows="8"></textarea></label><p>{nombre} y {enlace} se llenan solos.</p><button class="t" id="orig">Volver al mensaje original</button></div>
   <button class="t" id="cambia">No soy yo</button></div></details>
   <p style="font-size:16px">La lista se queda en este teléfono para que no la pierdas. Al terminar la puedes borrar.</p>
+</section>
+
+<section id="p4" hidden>
+  <h1 id="gt" tabindex="-1">Trae tus contactos una sola vez</h1>
+  <p id="gi">El iPhone no deja que una página abra tus contactos, así que primero los guardas en un archivo.</p>
+  <ol class="pasos"><li>Abre la app <b>Contactos</b> y toca <b>Listas</b>, arriba a la izquierda.</li><li>Deja el dedo sobre <b>Todos los contactos</b> y toca <b>Exportar</b>.</li><li>Si te pide confirmar, toca <b>Listo</b>. Luego elige <b>Guardar en Archivos</b>.</li><li>Regresa aquí, toca el botón y elige ese archivo.</li></ol>
+  <button class="g" id="sube2">Abrir el archivo</button>
+  <p id="aviso4" role="status"></p>
+  <button class="t" id="mano">Mejor escribo los nombres</button>
+</section>
+
+<section id="p5" hidden>
+  <h1 id="et" tabindex="-1">Marca a tus pacientes</h1>
+  <input id="busca" type="search" placeholder="Buscar" aria-label="Buscar contacto" autocomplete="off">
+  <ul id="todos"></ul><p id="nada" hidden>No hay contactos con ese nombre.</p>
+  <div class="pie"><button class="g" id="mete"></button><button class="t" id="cancela">Cancelar</button></div>
 </section>
 
 <section id="p2" hidden>
@@ -69,7 +88,7 @@ function pila(t){t=t.replace(/[^\p{L}\p{M}'’. -]/gu,' ').trim().replace(/^((dr
 const bonito=t=>t.replace(/^52(\d{3})(\d{3})(\d{4})$/,'$1 $2 $3');
 const texto=n=>(m||M[q]).replaceAll('{nombre}',()=>n).replaceAll('{enlace}',()=>base+q+'/#'+encodeURIComponent(n.trim().replace(/\s+/g,'-')));
 const wa=(n,t)=>'https://wa.me/'+t+'?text='+encodeURIComponent(texto(n));
-function ve(p){for(const i of[0,1,2,3])$('p'+i).hidden=i!==p;scrollTo(0,0)}
+function ve(p){for(const i of[0,1,2,3,4,5])$('p'+i).hidden=i!==p;scrollTo(0,0)}
 function soy(x){q=x;document.body.dataset.q=x;const d=lee('cartas-'+x)||{};L=d.L||[];m=d.m||'';saltos.clear();
   $('cara').src=x+'/cara.webp';$('hola').textContent='Hola, '+(x==='ale'?'Ale':'Ross')+'. ¿A quién le mandas tu carta?';
   $('ver').href=base+x+'/';$('msj').value=m||M[x];$('aviso').textContent='';ve(1);pinta()}
@@ -125,9 +144,26 @@ $('atras').onclick=$('mas').onclick=()=>{ve(1);pinta()};$('cambia').onclick=()=>
 let seguro=0;$('borra').onclick=()=>{if(!seguro){seguro=1;$('borra').textContent='Toca otra vez para borrarla';return}seguro=0;$('borra').textContent='Borrar la lista de este teléfono';L=[];guarda();ve(1);pinta()};
 $('edita').onclick=()=>{const v=$('ed').hidden;$('ed').hidden=!v;$('edita').setAttribute('aria-expanded',v)};
 $('msj').oninput=()=>{m=$('msj').value===M[q]?'':$('msj').value;guarda();pinta()};$('orig').onclick=()=>{m='';$('msj').value=M[q];guarda();pinta()};
-$('sube').onclick=()=>$('arch').click();
-$('arch').onchange=async e=>{const g=[];for(const f of e.target.files){const b=await f.arrayBuffer();let t;try{t=new TextDecoder('utf-8',{fatal:true}).decode(b)}catch{t=new TextDecoder('windows-1252').decode(b)}g.push(...(/BEGIN:VCARD/i.test(t)?vcf(t):csv(t)))}e.target.value='';suma(g)};
-if(navigator.contacts?.select&&self===top){$('cont').hidden=false;$('cont').onclick=async()=>{try{const c=await navigator.contacts.select(['name','tel'],{multiple:true});if(c.length)suma(c.map(c=>[c.name?.[0],c.tel?.[0]]))}catch{$('aviso').textContent='No se pudieron abrir los contactos. Agrégalos aquí abajo.'}}}
+// Selector propio: los contactos del archivo se muestran para marcarlos; solo se guardan los marcados.
+let G=[];
+const limpio=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+function elige(g){const v=new Set();
+  G=g.map(([n,t])=>({n:(n||'').replace(/\\([,;])/g,'$1').trim(),t:numero(t||''),x:0})).filter(c=>c.n&&c.t.length>=10&&!v.has(c.t)&&v.add(c.t)).sort((a,b)=>a.n.localeCompare(b.n,'es'));
+  if(!G.length){const m='Ese archivo no trae contactos con teléfono. Prueba con otro.';$('aviso').textContent=$('aviso4').textContent=m;return}
+  const u=document.createDocumentFragment();
+  for(const c of G){const li=document.createElement('li'),l=document.createElement('label'),k=document.createElement('input'),d=document.createElement('div'),n=document.createElement('span'),s=document.createElement('small'),ya=L.some(p=>p.t===c.t);
+    k.type='checkbox';k.disabled=ya;k.checked=ya;k.onchange=()=>{c.x=k.checked;cuenta()};n.textContent=c.n;s.textContent=bonito(c.t)+(ya?' · Ya está en tu lista':'');d.append(n,s);l.append(k,d);li.append(l);c.li=li;c.b=limpio(c.n)+' '+c.t;u.append(li)}
+  $('todos').replaceChildren(u);$('busca').value='';$('nada').hidden=true;$('aviso').textContent=$('aviso4').textContent='';cuenta();ve(5);$('et').focus({preventScroll:true})}
+function cuenta(){const n=G.filter(c=>c.x).length;$('mete').textContent=n?'Agregar '+n+(n===1?' paciente':' pacientes'):'Marca al menos uno';$('mete').disabled=!n;$('mete').style.opacity=n?1:.6}
+function cierra(){G=[];$('todos').replaceChildren();ve(1);pinta()}
+$('busca').oninput=()=>{const b=limpio($('busca').value.trim());let n=0;for(const c of G){const v=c.b.includes(b);c.li.hidden=!v;n+=v}$('nada').hidden=n>0};
+$('mete').onclick=()=>{const g=G.filter(c=>c.x).map(c=>[c.n,c.t]);cierra();suma(g);$('hay').scrollIntoView()};
+$('cancela').onclick=cierra;$('mano').onclick=()=>{ve(1);$('nom').focus()};
+$('sube').onclick=$('sube2').onclick=()=>$('arch').click();
+$('arch').onchange=async e=>{const g=[];for(const f of e.target.files){const b=await f.arrayBuffer();let t;try{t=new TextDecoder('utf-8',{fatal:true}).decode(b)}catch{t=new TextDecoder('windows-1252').decode(b)}g.push(...(/BEGIN:VCARD/i.test(t)?vcf(t):csv(t)))}e.target.value='';elige(g)};
+$('cont').onclick=()=>{$('aviso4').textContent='';ve(4);$('gt').focus({preventScroll:true})};
+if(!/iPhone|iPad|Macintosh/.test(navigator.userAgent)){$('gi').textContent='Este navegador no deja abrir tus contactos. En Android, abre esta página en Chrome. En otro equipo, exporta tus contactos a un archivo .vcf o .csv.';document.querySelector('.pasos').hidden=true}
+if(navigator.contacts?.select&&self===top){$('cont').onclick=async()=>{try{const c=await navigator.contacts.select(['name','tel'],{multiple:true});if(c.length)suma(c.map(c=>[c.name?.[0],c.tel?.[0]]))}catch{$('aviso').textContent='No se pudieron abrir los contactos. Agrégalos aquí abajo.'}}}
 function ruta(){const h=location.hash.slice(1);if(M[h])soy(h);else{delete document.body.dataset.q;ve(0)}}
 addEventListener('hashchange',ruta);ruta();
 }
